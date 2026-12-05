@@ -1,0 +1,3073 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>좋은 피자, 위대한 피자 HD - MATTHEW171030</title>
+  <style>
+    :root {
+      --outline: #3e2723;
+      --outline-soft: #6d4c41;
+      --cream: #fdf6e7;
+      --cream-dark: #f2e2c4;
+      --wood: #d89b65;
+      --wood-dark: #a66835;
+      --brick: #c96a4e;
+      --green: #7cb342;
+      --orange: #ef6c00;
+      --red: #e53935;
+      --blue: #29b6f6;
+      --gold: #ffca28;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #3b241a 0%, #1c100b 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    svg {
+      shape-rendering: geometricPrecision;
+      display: block;
+    }
+
+    /* 아이패드/태블릿 4:3 비율(1024x768) 게임 프레임 */
+    .game-shell {
+      position: relative;
+      width: 1024px;
+      height: 768px;
+      flex-shrink: 0;
+      background-color: var(--cream);
+      border: 6px solid var(--outline);
+      border-radius: 32px;
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.72),
+        0 0 0 3px #5d4037 inset,
+        0 0 0 5px rgba(255, 248, 231, 0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    @media (max-width: 640px) {
+      .game-shell {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        border: none;
+        transform: none !important;
+      }
+    }
+
+    /* 우측 하단 제작자 서명 워터마크 */
+    .creator-watermark {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      z-index: 90;
+      pointer-events: none;
+      background: rgba(62, 39, 35, 0.86);
+      color: #fff8e1;
+      border: 2px solid #ffe082;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      text-shadow: 1px 1px 0 #26140e;
+    }
+
+    /* 입체 카드 & 버튼 스타일 */
+    .card-box {
+      border: 3.5px solid var(--outline);
+      border-radius: 20px;
+      box-shadow:
+        0 6px 0 var(--outline),
+        0 12px 24px rgba(62, 39, 35, 0.22);
+    }
+
+    .btn {
+      border: 3px solid var(--outline);
+      border-radius: 14px;
+      box-shadow:
+        0 4px 0 var(--outline),
+        0 6px 12px rgba(62, 39, 35, 0.18),
+        inset 0 2px 0 rgba(255, 255, 255, 0.45);
+      font-weight: 800;
+      color: var(--outline);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      font-size: 15px;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--outline);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-green { background: linear-gradient(180deg, #9ccc65 0%, #7cb342 100%); color: #fff; text-shadow: 1px 1.5px 0 var(--outline); }
+    .btn-blue { background: linear-gradient(180deg, #81d4fa 0%, #29b6f6 100%); color: #2b1810; }
+    .btn-orange { background: linear-gradient(180deg, #ffb74d 0%, #f57c00 100%); color: #fff; text-shadow: 1px 1.5px 0 var(--outline); }
+    .btn-red { background: linear-gradient(180deg, #ffab91 0%, #ff7043 100%); color: #2b1810; }
+    .btn-cream { background: linear-gradient(180deg, #fffdf9 0%, #f5e6cc 100%); color: var(--outline); }
+
+    /* 어려운 모드 전환 버튼 스타일 */
+    .btn-mode-normal {
+      background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+      color: var(--outline);
+    }
+
+    .btn-mode-hard {
+      background: linear-gradient(180deg, #ff5252 0%, #c62828 100%);
+      color: #fffde7;
+      text-shadow: 1px 1.5px 0 var(--outline);
+      animation: pulseHardBtn 1.1s infinite alternate;
+    }
+
+    @keyframes pulseHardBtn {
+      from { box-shadow: 0 4px 0 var(--outline), 0 0 8px rgba(229, 57, 53, 0.45); }
+      to { box-shadow: 0 4px 0 var(--outline), 0 0 18px rgba(255, 23, 68, 0.85); }
+    }
+
+    /* 모드 변경 안내 말풍선 뱃지 */
+    .mode-switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-hint-badge {
+      position: relative;
+      background: linear-gradient(180deg, #fffde7 0%, #fff59d 100%);
+      color: var(--outline);
+      border: 2.5px solid var(--outline);
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 var(--outline);
+      animation: nudgeHint 1.2s ease-in-out infinite alternate;
+    }
+
+    .mode-hint-badge::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 5px 7px 5px 0;
+      border-style: solid;
+      border-color: transparent var(--outline) transparent transparent;
+    }
+
+    @keyframes nudgeHint {
+      from { transform: translateX(0); }
+      to { transform: translateX(3px); }
+    }
+
+    @media (max-width: 600px) {
+      .mode-hint-badge {
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+    }
+
+    /* 상단 상태 표시줄 (HUD) */
+    .hud-bar {
+      z-index: 25;
+      background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
+      border-bottom: 4px solid var(--outline);
+      box-shadow: 0 4px 12px rgba(62, 39, 35, 0.12);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .hud-pill {
+      border: 3px solid var(--outline);
+      border-radius: 13px;
+      box-shadow:
+        0 3px 0 var(--outline),
+        inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      padding: 4px 10px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--outline);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .pill-day { background: linear-gradient(180deg, #ffecb3 0%, #ffd54f 100%); }
+    .pill-money { background: linear-gradient(180deg, #c8e6c9 0%, #81c784 100%); }
+    .pill-customers { background: linear-gradient(180deg, #e1f5fe 0%, #b3e5fc 100%); }
+    .pill-hearts { background: linear-gradient(180deg, #ffebee 0%, #ffcdd2 100%); }
+
+    .game-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--outline);
+      letter-spacing: -0.5px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 880px) {
+      .game-title { display: none; }
+      .hud-pill { font-size: 13px; padding: 4px 9px; }
+    }
+
+    /* 화면 슬라이더 영역 */
+    .viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .screen-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen-panel {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* =========================================================
+       [1] HD 카운터 화면 (주문 받기)
+       ========================================================= */
+    .counter-screen {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 243, 214, 0.42) 0%, rgba(62, 39, 35, 0.25) 100%),
+        linear-gradient(180deg, #d77a5e 0%, #b8583d 100%);
+      justify-content: space-between;
+    }
+
+    .counter-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sun-rays {
+      position: absolute;
+      top: -20px;
+      right: 10px;
+      width: 440px;
+      height: 440px;
+      background: conic-gradient(
+        from 200deg at 80% 10%,
+        rgba(255, 250, 224, 0.28) 0deg,
+        rgba(255, 250, 224, 0.02) 25deg,
+        rgba(255, 250, 224, 0.22) 45deg,
+        rgba(255, 250, 224, 0.0) 75deg
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* 레시피 안내 포스터 */
+    .menu-poster {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      width: 245px;
+      background: linear-gradient(180deg, #fffef9 0%, #f8eed8 100%);
+      border: 3.5px solid var(--outline);
+      border-radius: 16px;
+      padding: 11px 13px;
+      box-shadow:
+        0 6px 0 rgba(62, 39, 35, 0.4),
+        0 10px 20px rgba(0, 0, 0, 0.18);
+      transform: rotate(-1.5deg);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .menu-poster::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 14px;
+      background-color: rgba(255, 224, 130, 0.85);
+      border: 2px solid var(--outline);
+      border-radius: 3px;
+    }
+
+    .menu-poster-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--outline);
+      text-align: center;
+      border-bottom: 2px dashed var(--outline);
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    .menu-poster ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--outline);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 780px) {
+      .menu-poster { display: none; }
+    }
+
+    /* 손님 및 말풍선 배치 */
+    .counter-stage {
+      position: relative;
+      z-index: 12;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px 28px 0 28px;
+      gap: 24px;
+    }
+
+    /* 손님 캐릭터가 확실히 렌더링되도록 명시적 크기 지정 */
+    .customer-holder {
+      position: relative;
+      width: 265px;
+      height: 335px;
+      min-width: 265px;
+      min-height: 335px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 14;
+      margin-bottom: -8px;
+      filter: drop-shadow(0 8px 14px rgba(45, 24, 16, 0.35));
+    }
+
+    .customer-wrapper {
+      position: relative;
+      width: 265px;
+      height: 335px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* 진상 손님 찌푸린 눈썹 & 핏줄 오버레이 */
+    .angry-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 16;
+    }
+
+    .speech-bubble {
+      position: relative;
+      z-index: 15;
+      background: linear-gradient(180deg, #ffffff 0%, #fcf6e8 100%);
+      max-width: 465px;
+      width: 100%;
+      padding: 18px 20px;
+      margin-bottom: 62px;
+      color: var(--outline);
+    }
+
+    .speech-bubble.karen-bubble {
+      background: linear-gradient(180deg, #fff5f5 0%, #ffebee 100%);
+      border-color: #b71c1c;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -19px;
+      top: 38px;
+      border-width: 12px 19px 12px 0;
+      border-style: solid;
+      border-color: transparent var(--outline) transparent transparent;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: -13px;
+      top: 40px;
+      border-width: 10px 15px 10px 0;
+      border-style: solid;
+      border-color: transparent #fffdf8 transparent transparent;
+    }
+
+    @media (max-width: 700px) {
+      .counter-stage {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        padding: 8px 14px 0 14px;
+      }
+      .customer-holder,
+      .customer-wrapper {
+        width: 185px;
+        height: 225px;
+        min-width: 185px;
+        min-height: 225px;
+      }
+      .speech-bubble {
+        margin-bottom: 12px;
+        padding: 13px 15px;
+      }
+      .speech-bubble::before,
+      .speech-bubble::after {
+        display: none;
+      }
+    }
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .customer-tag {
+      background: linear-gradient(180deg, #ffe0b2 0%, #ffcc80 100%);
+      border: 2.5px solid var(--outline);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .karen-tag {
+      background: linear-gradient(180deg, #ff5252 0%, #d32f2f 100%);
+      color: #fff;
+      border: 2.5px solid var(--outline);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 var(--outline);
+    }
+
+    /* 손님 인내심 게이지 바 */
+    .patience-box {
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 2px solid var(--outline);
+      border-radius: 10px;
+      padding: 4px 10px;
+    }
+
+    .patience-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--outline);
+      margin-bottom: 3px;
+    }
+
+    .patience-track {
+      width: 100%;
+      height: 8px;
+      background: #e0d6c8;
+      border: 1.5px solid var(--outline);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .patience-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #66bb6a 0%, #43a047 100%);
+      transition: width 0.25s linear, background 0.25s ease;
+    }
+
+    .order-text {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+
+    .bubble-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* 카운터 전경 오크 원목 테이블 */
+    .counter-desk {
+      position: relative;
+      z-index: 20;
+      height: 102px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 14%, rgba(62, 39, 35, 0.25) 100%),
+        repeating-linear-gradient(
+          0deg,
+          #dfa46e,
+          #dfa46e 23px,
+          #c4824b 23px,
+          #c4824b 27px
+        );
+      border-top: 4px solid var(--outline);
+      box-shadow: 0 -6px 18px rgba(45, 24, 16, 0.25);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 42px 8px 42px;
+    }
+
+    .desk-props {
+      position: relative;
+      top: -24px;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      filter: drop-shadow(0 6px 8px rgba(45, 24, 16, 0.35));
+    }
+
+    .tip-popup {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #9ccc65 0%, #689f38 100%);
+      color: #fff;
+      border: 2.5px solid var(--outline);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 var(--outline);
+      animation: bounceTip 0.8s infinite alternate;
+    }
+
+    @keyframes bounceTip {
+      from { transform: translate(-50%, 0); }
+      to { transform: translate(-50%, -7px); }
+    }
+
+    @keyframes walkIn {
+      0% { transform: translateX(-90px) translateY(8px); opacity: 0; }
+      65% { transform: translateX(8px) translateY(-4px); opacity: 1; }
+      100% { transform: translateX(0) translateY(0); opacity: 1; }
+    }
+
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .anim-walk { animation: walkIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-bob { animation: idleBob 2.4s ease-in-out infinite; }
+
+    /* =========================================================
+       [2] HD 주방 화면 (피자 만들기)
+       ========================================================= */
+    .kitchen-screen {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 253, 245, 0.65) 0%, rgba(215, 195, 168, 0.45) 100%),
+        linear-gradient(to right, rgba(93, 64, 55, 0.11) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(93, 64, 55, 0.11) 2px, transparent 2px),
+        #f7efe2;
+      background-size: 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+      padding: 12px 18px 26px 18px;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kitchen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 5;
+    }
+
+    .kitchen-patience-pill {
+      background: linear-gradient(180deg, #fffdf8 0%, #f5e6cc 100%);
+      border: 3px solid var(--outline);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--outline);
+      padding: 6px 12px;
+      min-width: 132px;
+      text-align: center;
+    }
+
+    .kitchen-patience-pill span {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--outline);
+      margin-bottom: 3px;
+    }
+
+    .receipt-box {
+      flex: 1;
+      background: linear-gradient(180deg, #fffde7 0%, #fff59d 100%);
+      border: 3px solid var(--outline);
+      border-radius: 15px;
+      box-shadow:
+        0 4px 0 var(--outline),
+        inset 0 2px 0 rgba(255, 255, 255, 0.7);
+      padding: 8px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .receipt-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #795548;
+    }
+
+    .receipt-value {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--outline);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 주방 메인 3열 그리드 */
+    .kitchen-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 205px 1fr 245px;
+      gap: 16px;
+      align-items: center;
+      min-height: 0;
+      z-index: 5;
+    }
+
+    @media (max-width: 780px) {
+      .kitchen-workspace {
+        grid-template-columns: 115px 1fr 142px;
+        gap: 8px;
+      }
+    }
+
+    .zone-header {
+      text-align: center;
+      background: linear-gradient(180deg, #f3e0c8 0%, #e4c8a6 100%);
+      border: 2.5px solid var(--outline);
+      border-radius: 11px;
+      box-shadow: 0 2px 0 var(--outline);
+      padding: 5px 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--outline);
+      margin-bottom: 6px;
+    }
+
+    /* 좌측: 고화질 입체 토핑 통 4개 */
+    .toppings-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      height: 100%;
+    }
+
+    .topping-bin {
+      border: 3px solid var(--outline);
+      border-radius: 16px;
+      box-shadow:
+        0 4px 0 var(--outline),
+        inset 0 2px 0 rgba(255, 255, 255, 0.65);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .topping-bin.selected {
+      outline: 4px solid #ff6d00;
+      transform: scale(1.04);
+      box-shadow:
+        0 6px 14px rgba(255, 109, 0, 0.35),
+        0 4px 0 var(--outline);
+    }
+
+    .topping-bin span {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--outline);
+    }
+
+    @media (max-width: 780px) {
+      .topping-bin {
+        flex-direction: column;
+        padding: 6px 4px;
+        gap: 3px;
+      }
+      .topping-bin span { font-size: 12px; }
+    }
+
+    /* 중앙: 피자 도우 작업대 */
+    .dough-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .guide-pill {
+      background: linear-gradient(180deg, #ffffff 0%, #fcf4e3 100%);
+      border: 2.5px solid var(--outline);
+      border-radius: 999px;
+      box-shadow: 0 3px 0 rgba(62, 39, 35, 0.25);
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--outline);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .cutting-board {
+      position: relative;
+      width: 265px;
+      height: 265px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), transparent 65%),
+        repeating-linear-gradient(90deg, #d89f6d 0px, #d89f6d 18px, #cd905c 18px, #cd905c 20px);
+      border: 4px solid var(--outline);
+      border-radius: 32px;
+      box-shadow:
+        0 8px 0 var(--outline),
+        0 16px 28px rgba(62, 39, 35, 0.3),
+        inset 0 3px 0 rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .pizza-dough {
+      position: relative;
+      width: 92%;
+      height: 92%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #fbe3b9 0%, #efc484 72%, #d99f59 100%);
+      border: 4px solid #7c4d32;
+      box-shadow:
+        0 6px 12px rgba(62, 39, 35, 0.35),
+        inset 0 5px 12px rgba(255, 255, 255, 0.55),
+        inset 0 -6px 12px rgba(138, 86, 46, 0.35);
+      cursor: pointer;
+      overflow: hidden;
+      transition: filter 0.4s ease, transform 0.2s ease;
+    }
+
+    .pizza-dough.baked {
+      filter: sepia(0.32) saturate(1.3) brightness(0.91) contrast(1.1);
+    }
+
+    .pizza-sauce {
+      position: absolute;
+      inset: 8.5%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e53935 0%, #c62828 100%);
+      pointer-events: none;
+    }
+
+    .pizza-cheese {
+      position: absolute;
+      inset: 11.5%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 32%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #fff199 0%, #ffd54f 85%, #fbc02d 100%);
+      border: 2px dashed #e6a82e;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+    }
+
+    .toppings-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .topping-item {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 2px 2px rgba(62, 39, 35, 0.35));
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: translate(-50%, -50%) scale(0.2) rotate(-25deg); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .baked-stamp {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .baked-stamp span {
+      background: linear-gradient(180deg, rgba(62, 39, 35, 0.92), rgba(45, 28, 20, 0.95));
+      color: #ffe082;
+      border: 2.5px solid #ffe082;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      transform: rotate(-10deg);
+    }
+
+    .bake-gauge-box {
+      width: 100%;
+      max-width: 265px;
+      background: linear-gradient(180deg, #ffffff 0%, #fdf5e4 100%);
+      border: 3px solid var(--outline);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--outline);
+      padding: 7px 12px;
+      margin-top: 9px;
+    }
+
+    .bake-gauge-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--outline);
+      margin-bottom: 4px;
+    }
+
+    .bake-gauge-track {
+      width: 100%;
+      height: 13px;
+      background-color: #e0d6c8;
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bake-gauge-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffb300 0%, #ff5722 100%);
+      transition: width 0.06s linear;
+    }
+
+    .topping-summary {
+      margin-top: 8px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f6e7cb 100%);
+      border: 2.5px solid var(--outline);
+      border-radius: 11px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--outline);
+      text-align: center;
+    }
+
+    /* 우측: 조리 가구 2종 (일반 오븐, 전통 화덕) */
+    .appliances-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 11px;
+      height: 100%;
+    }
+
+    .appliance-card {
+      border: 3px solid var(--outline);
+      border-radius: 18px;
+      box-shadow:
+        0 5px 0 var(--outline),
+        inset 0 2px 0 rgba(255, 255, 255, 0.65);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .appliance-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--outline);
+    }
+
+    .appliance-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      background-color: #fff;
+      border: 1.5px solid var(--outline);
+      border-radius: 7px;
+      padding: 1px 6px;
+    }
+
+    @media (max-width: 780px) {
+      .appliance-badge { display: none; }
+      .appliance-card { padding: 6px; }
+    }
+
+    @keyframes flicker {
+      0% { transform: scaleY(1) skewX(-1deg); }
+      100% { transform: scaleY(1.16) skewX(1.5deg); }
+    }
+
+    .fire-flame {
+      transform-origin: bottom center;
+      animation: flicker 0.38s infinite alternate;
+    }
+
+    /* 주방 하단 바 */
+    .kitchen-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 5;
+      padding-right: 135px;
+    }
+
+    .kitchen-tip {
+      background: linear-gradient(180deg, #fffdf7 0%, #f5e5c6 100%);
+      border: 2.5px solid var(--outline);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--outline);
+    }
+
+    @media (max-width: 780px) {
+      .kitchen-tip { display: none; }
+      .kitchen-bottombar { padding-right: 0; }
+    }
+
+    /* =========================================================
+       [3] 하루 마감 정산 모달
+       ========================================================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background-color: rgba(28, 16, 11, 0.72);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fcf4e3 100%);
+      max-width: 400px;
+      width: 100%;
+      padding: 28px 26px;
+      text-align: center;
+      color: var(--outline);
+    }
+
+    .modal-card h2 {
+      margin: 8px 0 10px 0;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .modal-card p {
+      margin: 0 0 22px 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    /* =========================================================
+       [4] 3일차(Day 3) 특별 이벤트: HD 브라운관 TV 10초 PNN 뉴스 방송
+       ========================================================= */
+    .pnn-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at center, #2d1a12 0%, #140b07 100%);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .crt-tv {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      border: 11px solid #3e2723;
+      background: linear-gradient(180deg, #decba8 0%, #cbb48d 100%);
+      box-shadow:
+        inset 0 0 55px rgba(0, 0, 0, 0.5),
+        0 0 0 3px #6d4c41;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .crt-wall-stripes {
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 38px,
+        #8c6d46 38px,
+        #8c6d46 41px
+      );
+      pointer-events: none;
+    }
+
+    .crt-glass-glare {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.03) 35%,
+        transparent 60%
+      );
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    .crt-scanlines {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.11) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 24;
+    }
+
+    .pnn-header {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 18px 30px 0 30px;
+    }
+
+    .pnn-logo {
+      font-size: 56px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.92;
+      color: #e09f95;
+      -webkit-text-stroke: 2.5px var(--outline);
+      text-shadow: 4px 4px 0 var(--outline);
+    }
+
+    .pnn-sublogo {
+      font-size: 16px;
+      font-weight: 900;
+      color: #7c4d32;
+      letter-spacing: 0.4px;
+    }
+
+    .pnn-timer-pill {
+      background-color: var(--outline);
+      color: #ffe082;
+      border: 2.5px solid #ffe082;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 14.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #ff1744;
+      animation: pulseRec 0.8s infinite alternate;
+    }
+
+    @keyframes pulseRec {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    .pnn-studio {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 48px;
+      overflow: hidden;
+    }
+
+    .pnn-cast {
+      width: 245px;
+      height: 280px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(45, 24, 16, 0.3));
+    }
+
+    .pnn-frame {
+      width: 270px;
+      height: 182px;
+      background: linear-gradient(180deg, #cfa97e 0%, #b58c60 100%);
+      border: 4px solid var(--outline);
+      border-radius: 6px;
+      padding: 11px;
+      margin-bottom: 56px;
+      box-shadow: 0 6px 0 rgba(62, 39, 35, 0.38);
+    }
+
+    .pnn-frame-inner {
+      width: 100%;
+      height: 100%;
+      background-color: #92b4a7;
+      border: 3px solid var(--outline);
+      overflow: hidden;
+    }
+
+    @media (max-width: 780px) {
+      .pnn-frame { display: none; }
+      .pnn-studio { padding: 0 12px; }
+      .pnn-cast { width: 155px; height: 195px; }
+      .pnn-logo { font-size: 38px; }
+    }
+
+    .pnn-desk-caption {
+      position: relative;
+      z-index: 30;
+      height: 102px;
+      background: linear-gradient(180deg, #e2dce0 0%, #c8c0c5 100%);
+      border-top: 4px solid var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 32px;
+    }
+
+    .pnn-caption-text {
+      margin: 0;
+      text-align: center;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.48;
+      color: #fffdf7;
+      text-shadow:
+        -2px -2px 0 #7c5811,
+         2px -2px 0 #7c5811,
+        -2px  2px 0 #7c5811,
+         2px  2px 0 #7c5811,
+         0px  3.5px 0 var(--outline);
+      max-width: 820px;
+      word-break: keep-all;
+    }
+
+    @media (max-width: 640px) {
+      .pnn-caption-text { font-size: 14px; }
+      .pnn-desk-caption { height: 86px; padding: 0 14px; }
+    }
+
+    /* =========================================================
+       [5] 12일차(Day 12) HD 그랜드 엔딩 화면 오버레이
+       ========================================================= */
+    .ending-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, #f3e5f5 0%, #fce4ec 55%, #fff8e1 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .ending-illustration-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ending-footer {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(180deg, #875c99 0%, #684278 100%);
+      border-top: 4px solid var(--outline);
+      padding: 13px 155px 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #fffdf7;
+    }
+
+    .ending-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .ending-pizza-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff59d 0%, #ffca28 100%);
+      border: 3.5px solid var(--outline);
+      box-shadow: 0 3px 0 var(--outline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #c62828;
+      flex-shrink: 0;
+    }
+
+    .ending-text-box h3 {
+      margin: 0 0 3px 0;
+      font-size: 17.5px;
+      font-weight: 900;
+      color: #ffe082;
+      text-shadow: 1.5px 1.5px 0 var(--outline);
+    }
+
+    .ending-text-box p {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fffdf7;
+    }
+
+    .ending-stats-pill {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf4e2 100%);
+      color: var(--outline);
+      border: 3px solid var(--outline);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 var(--outline);
+      padding: 7px 16px;
+      font-size: 13.5px;
+      font-weight: 900;
+      display: flex;
+      gap: 15px;
+    }
+
+    @media (max-width: 780px) {
+      .ending-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 13px 18px 34px 18px;
+      }
+      .ending-brand-group { justify-content: center; }
+      .ending-stats-pill { justify-content: center; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="game-shell">
+
+    <!-- 상단 상태 표시줄 -->
+    <header class="hud-bar">
+      <div class="hud-group">
+        <div class="hud-pill pill-day">
+          <span>📅</span>
+          <span id="hud-day">Day 1</span>
+        </div>
+        <div class="hud-pill pill-money">
+          <span>💵</span>
+          <span>$<span id="hud-money">25.00</span></span>
+        </div>
+        <div class="hud-pill pill-customers">
+          <span>👥</span>
+          <span id="hud-remaining">남은 손님 3명</span>
+        </div>
+      </div>
+
+      <div class="game-title">🍕 좋은 피자, 위대한 피자 HD</div>
+
+      <div class="hud-group">
+        <div class="mode-switch-wrap">
+          <button id="btn-toggle-hard" class="btn btn-mode-normal" style="padding: 5px 12px; font-size: 13.5px;" title="어려운 모드(진상 손님 다수) 전환">
+            😊 일반 모드
+          </button>
+          <span class="mode-hint-badge">👈 눌러서 모드를 바꿀 수 있어요!</span>
+        </div>
+        <div class="hud-pill pill-hearts" title="가게 만족도">
+          <span id="hud-hearts">❤️❤️❤️❤️❤️</span>
+        </div>
+        <button id="btn-sound" class="btn btn-cream" style="padding: 5px 11px;" title="효과음 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <!-- 메인 뷰포트 (카운터 화면 ↔ 주방 화면) -->
+    <div class="viewport">
+      <div id="screen-track" class="screen-track">
+
+        <!-- =======================================================
+             [1] HD 카운터 화면 (주문 받기)
+             ======================================================= -->
+        <section class="screen-panel counter-screen">
+          <!-- 고화질 벡터 가게 배경 (벽돌, 창밖 거리 풍경, 화분) -->
+          <svg class="counter-bg-svg" width="1024" height="620" viewBox="0 0 1120 600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="hd-brick-pattern" width="84" height="44" patternUnits="userSpaceOnUse">
+                <rect width="84" height="44" fill="#c96a4e" />
+                <rect x="2" y="2" width="38" height="18" rx="3" fill="#d37458" />
+                <rect x="44" y="2" width="38" height="18" rx="3" fill="#c26146" />
+                <rect x="-18" y="24" width="38" height="18" rx="3" fill="#c56448" />
+                <rect x="24" y="24" width="38" height="18" rx="3" fill="#d6785c" />
+                <rect x="66" y="24" width="38" height="18" rx="3" fill="#bf5e43" />
+              </pattern>
+              <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bfe7ff" />
+                <stop offset="100%" stop-color="#eaf7ff" />
+              </linearGradient>
+              <radialGradient id="stage-glow" cx="50%" cy="62%" r="42%">
+                <stop offset="0%" stop-color="#fff8e1" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#fff8e1" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- 입체 벽돌 배경 -->
+            <rect width="1120" height="600" fill="url(#hd-brick-pattern)" />
+            <ellipse cx="430" cy="360" rx="360" ry="240" fill="url(#stage-glow)" />
+
+            <!-- 우측 대형 아치형 파노라마 창문 -->
+            <g transform="translate(795, 26)">
+              <rect x="0" y="0" width="285" height="235" rx="32" fill="#5d4037" />
+              <rect x="8" y="8" width="269" height="219" rx="26" fill="url(#sky-grad)" stroke="#3e2723" stroke-width="4" />
+              <rect x="24" y="95" width="75" height="95" fill="#f5e1c8" stroke="#6d4c41" stroke-width="2.5" />
+              <rect x="175" y="80" width="85" height="110" fill="#edd3d8" stroke="#6d4c41" stroke-width="2.5" />
+              <circle cx="135" cy="145" r="34" fill="#81c784" stroke="#3e2723" stroke-width="2.5" />
+              <circle cx="160" cy="155" r="26" fill="#66bb6a" stroke="#3e2723" stroke-width="2.5" />
+              <path d="M8 178 Q140 165 277 182 L277 227 L8 227 Z" fill="#9ccc65" stroke="#3e2723" stroke-width="3" />
+              <polygon points="35,14 68,14 25,222 12,222" fill="#ffffff" opacity="0.32" />
+              <polygon points="82,14 96,14 53,222 45,222" fill="#ffffff" opacity="0.22" />
+              <rect x="138" y="8" width="9" height="219" fill="#8d6e63" stroke="#3e2723" stroke-width="2.5" />
+              <rect x="8" y="114" width="269" height="9" fill="#8d6e63" stroke="#3e2723" stroke-width="2.5" />
+            </g>
+
+            <!-- 우측 창가 옆 몬스테라 화분 -->
+            <g transform="translate(990, 290)">
+              <path d="M22 110 Q4 70 28 52 Q42 82 36 110 Z" fill="#558b2f" stroke="#3e2723" stroke-width="3" />
+              <path d="M58 110 Q76 65 52 48 Q38 80 44 110 Z" fill="#7cb342" stroke="#3e2723" stroke-width="3" />
+              <path d="M38 110 Q36 52 42 36 Q52 68 46 110 Z" fill="#689f38" stroke="#3e2723" stroke-width="3" />
+              <polygon points="16,108 64,108 56,162 24,162" fill="#d87a56" stroke="#3e2723" stroke-width="3.5" />
+              <rect x="12" y="102" width="56" height="12" rx="4" fill="#e58e6b" stroke="#3e2723" stroke-width="3.5" />
+            </g>
+          </svg>
+
+          <!-- 은은한 햇살 줄기 -->
+          <div class="sun-rays"></div>
+
+          <!-- 레시피 안내 포스터 -->
+          <div class="menu-poster">
+            <div class="menu-poster-title">📜 오늘의 피자 레시피</div>
+            <ul>
+              <li><b>페퍼로니 피자</b>: 페퍼로니 + 일반 오븐</li>
+              <li><b>고르곤졸라 피자</b>: 꿀 + 일반 오븐</li>
+              <li><b>화덕 피자</b>: 요청 토핑 + 전통 화덕</li>
+            </ul>
+          </div>
+
+          <!-- 손님 & 주문 말풍선 -->
+          <div class="counter-stage">
+            <div id="customer-slot" class="customer-holder"></div>
+
+            <div id="speech-bubble" class="card-box speech-bubble">
+              <div class="bubble-header">
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span id="customer-name" class="customer-tag">손님</span>
+                  <span id="karen-badge" class="karen-tag hidden">💢 진상 손님</span>
+                </div>
+                <span id="customer-step" style="font-size: 12.5px; font-weight: 800; color: #795548;">1 / 3번째 손님</span>
+              </div>
+
+              <!-- 손님 인내심 게이지 -->
+              <div class="patience-box">
+                <div class="patience-top">
+                  <span id="patience-label">😊 손님 인내심</span>
+                  <span id="patience-percent">100%</span>
+                </div>
+                <div class="patience-track">
+                  <div id="patience-fill" class="patience-fill"></div>
+                </div>
+              </div>
+
+              <p id="customer-dialogue" class="order-text">어서 오세요! 주문을 기다리고 있습니다.</p>
+
+              <div class="bubble-actions">
+                <button id="btn-accept-order" class="btn btn-green">👨‍🍳 주문 받기</button>
+                <button id="btn-next-customer" class="btn btn-blue hidden">🔔 다음 손님 맞이하기</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 하단 나무 카운터 전경 (고화질 계산대 + 유리병 팁 통) -->
+          <div class="counter-desk">
+            <div class="desk-props">
+              <!-- 고화질 계산대 SVG -->
+              <svg width="106" height="106" viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="reg-body" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bca496" />
+                    <stop offset="100%" stop-color="#8d7265" />
+                  </linearGradient>
+                </defs>
+                <path d="M14 70 L30 44 L90 44 L106 70 L106 104 L14 104 Z" fill="url(#reg-body)" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+                <rect x="10" y="94" width="100" height="18" rx="5" fill="#755a4e" stroke="#3e2723" stroke-width="4" />
+                <circle cx="60" cy="103" r="3" fill="#ffd54f" />
+                <rect x="34" y="16" width="52" height="36" rx="7" fill="#d1bfb4" stroke="#3e2723" stroke-width="4" />
+                <rect x="40" y="22" width="40" height="24" rx="4" fill="#263238" stroke="#3e2723" stroke-width="2.5" />
+                <text x="60" y="38" font-size="11.5" fill="#76ff03" text-anchor="middle" font-weight="bold">PIZZA</text>
+                <circle cx="38" cy="65" r="4.5" fill="#fff8eb" stroke="#3e2723" stroke-width="2" />
+                <circle cx="52" cy="65" r="4.5" fill="#fff8eb" stroke="#3e2723" stroke-width="2" />
+                <circle cx="66" cy="65" r="4.5" fill="#fff8eb" stroke="#3e2723" stroke-width="2" />
+                <circle cx="80" cy="65" r="4.5" fill="#ef5350" stroke="#3e2723" stroke-width="2" />
+              </svg>
+
+              <!-- 고화질 유리병 팁 통 SVG -->
+              <div style="position: relative;">
+                <div id="tip-badge" class="tip-popup hidden">+$3.00</div>
+                <svg width="58" height="74" viewBox="0 0 60 80">
+                  <path d="M15 22 L45 22 L51 32 L51 70 Q51 76 44 76 L16 76 Q9 76 9 70 L9 32 Z" fill="rgba(224,247,250,0.88)" stroke="#3e2723" stroke-width="3.5" />
+                  <rect x="15" y="11" width="30" height="11" rx="3.5" fill="#b2ebf2" stroke="#3e2723" stroke-width="3.5" />
+                  <rect x="17" y="48" width="26" height="22" rx="3" fill="#81c784" stroke="#3e2723" stroke-width="2" />
+                  <circle cx="24" cy="64" r="5" fill="#ffd54f" stroke="#3e2723" stroke-width="1.8" />
+                  <circle cx="36" cy="65" r="5" fill="#ffd54f" stroke="#3e2723" stroke-width="1.8" />
+                  <line x1="15" y1="30" x2="15" y2="66" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+                  <text x="30" y="42" font-size="11" fill="#3e2723" text-anchor="middle" font-weight="bold">TIP</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             [2] HD 주방 화면 (피자 만들기)
+             ======================================================= -->
+        <section class="screen-panel kitchen-screen">
+          <!-- 상단 영수증 & 인내심 & 초기화 버튼 -->
+          <div class="kitchen-topbar">
+            <div class="receipt-box">
+              <span style="font-size: 22px;">🧾</span>
+              <div style="min-width: 0;">
+                <div class="receipt-label">손님 주문 영수증</div>
+                <div id="kitchen-receipt" class="receipt-value">주문 내용이 표시됩니다.</div>
+              </div>
+            </div>
+            <div class="kitchen-patience-pill">
+              <span id="kitchen-patience-text">⏳ 인내심 100%</span>
+              <div class="patience-track">
+                <div id="kitchen-patience-fill" class="patience-fill"></div>
+              </div>
+            </div>
+            <button id="btn-reset-pizza" class="btn btn-red">🗑️ 다시 만들기</button>
+          </div>
+
+          <!-- 중앙 3열 작업 공간 -->
+          <div class="kitchen-workspace">
+            
+            <!-- 좌측: 고화질 입체 토핑 통 4개 (페퍼로니, 꿀, 오이, 상추) -->
+            <div class="toppings-col">
+              <div class="zone-header">🥗 토핑 통</div>
+
+              <button data-topping="pepperoni" class="topping-bin" style="background: linear-gradient(180deg, #fff0f3 0%, #ffd6e0 100%);">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="16" fill="#d94e4e" stroke="#3e2723" stroke-width="3" />
+                  <circle cx="14" cy="15" r="2.6" fill="#ffccd5" />
+                  <circle cx="25" cy="14" r="2.2" fill="#ffccd5" />
+                  <circle cx="18" cy="26" r="2.6" fill="#ffccd5" />
+                  <circle cx="26" cy="24" r="2.2" fill="#ffccd5" />
+                  <path d="M12 11 Q20 7 28 11" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+                </svg>
+                <span>페퍼로니</span>
+              </button>
+
+              <button data-topping="honey" class="topping-bin" style="background: linear-gradient(180deg, #fff9db 0%, #ffec99 100%);">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <path d="M20 5 Q33 20 33 27 A13 13 0 0 1 7 27 Q7 20 20 5 Z" fill="#f59f00" stroke="#3e2723" stroke-width="3" />
+                  <path d="M14 23 Q14 31 20 32" fill="none" stroke="#fff9db" stroke-width="2.8" stroke-linecap="round" />
+                </svg>
+                <span>꿀</span>
+              </button>
+
+              <button data-topping="cucumber" class="topping-bin" style="background: linear-gradient(180deg, #ebfbee 0%, #c3fae8 100%);">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="16" fill="#40c057" stroke="#3e2723" stroke-width="3" />
+                  <circle cx="20" cy="20" r="11" fill="#b2f2bb" />
+                  <circle cx="17" cy="17" r="1.6" fill="#2b8a3e" />
+                  <circle cx="23" cy="17" r="1.6" fill="#2b8a3e" />
+                  <circle cx="20" cy="24" r="1.6" fill="#2b8a3e" />
+                </svg>
+                <span>오이</span>
+              </button>
+
+              <button data-topping="lettuce" class="topping-bin" style="background: linear-gradient(180deg, #e6fcf5 0%, #96f2d7 100%);">
+                <svg width="34" height="34" viewBox="0 0 40 40">
+                  <path d="M9 26 Q5 15 14 11 Q20 5 26 11 Q35 15 31 26 Q25 35 15 35 Q9 32 9 26 Z" fill="#51cf66" stroke="#3e2723" stroke-width="3" />
+                  <path d="M20 31 L20 14 M20 23 L14 18 M20 21 L26 16" fill="none" stroke="#2b8a3e" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+                <span>상추</span>
+              </button>
+            </div>
+
+            <!-- 중앙: HD 피자 도우 작업대 -->
+            <div class="dough-col">
+              <div id="dough-guide" class="guide-pill">토핑을 선택한 뒤 도우 위를 클릭하세요!</div>
+
+              <div class="cutting-board">
+                <div id="pizza-dough" class="pizza-dough">
+                  <div class="pizza-sauce"></div>
+                  <div class="pizza-cheese"></div>
+                  <div id="toppings-layer" class="toppings-layer"></div>
+                  <div id="baked-stamp" class="baked-stamp hidden">
+                    <span>노릇노릇 구워짐!</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 굽기 진행 게이지 -->
+              <div id="bake-gauge-box" class="bake-gauge-box hidden">
+                <div class="bake-gauge-top">
+                  <span id="bake-status-text">🔥 피자 굽는 중...</span>
+                  <span id="bake-percent-text">0%</span>
+                </div>
+                <div class="bake-gauge-track">
+                  <div id="bake-gauge-fill" class="bake-gauge-fill"></div>
+                </div>
+              </div>
+
+              <div id="topping-summary" class="topping-summary">올린 토핑: 없음 (0개)</div>
+            </div>
+
+            <!-- 우측: HD 조리 가구 2종 (일반 오븐, 전통 화덕) -->
+            <div class="appliances-col">
+              <div class="zone-header">🔥 조리 가구</div>
+
+              <!-- 1. 고화질 일반 오븐 -->
+              <div class="appliance-card" style="background: linear-gradient(180deg, #e7f5ff 0%, #d0ebff 100%);">
+                <div class="appliance-head">
+                  <span>♨️ 일반 오븐</span>
+                  <span class="appliance-badge">페퍼로니/고르곤졸라</span>
+                </div>
+                <svg width="160" height="68" viewBox="0 0 170 90">
+                  <defs>
+                    <linearGradient id="steel-oven" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b0bec5" />
+                      <stop offset="50%" stop-color="#90a4ae" />
+                      <stop offset="100%" stop-color="#607d8b" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="8" y="6" width="154" height="78" rx="11" fill="url(#steel-oven)" stroke="#3e2723" stroke-width="4" />
+                  <rect x="22" y="25" width="126" height="47" rx="7" fill="#263238" stroke="#3e2723" stroke-width="3.5" />
+                  <rect x="27" y="30" width="116" height="37" rx="4" fill="#ff7043" opacity="0.45" />
+                  <line x1="34" y1="36" x2="136" y2="36" stroke="#ffab91" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="34" y1="60" x2="136" y2="60" stroke="#ffab91" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="38" cy="15" r="4.5" fill="#fff" stroke="#3e2723" stroke-width="2" />
+                  <circle cx="56" cy="15" r="4.5" fill="#fff" stroke="#3e2723" stroke-width="2" />
+                  <circle cx="74" cy="15" r="4.5" fill="#ff5252" stroke="#3e2723" stroke-width="2" />
+                  <rect x="112" y="11" width="34" height="9" rx="3" fill="#263238" stroke="#3e2723" stroke-width="1.8" />
+                </svg>
+                <button id="btn-bake-oven" class="btn btn-blue" style="width: 100%; padding: 8px 10px; font-size: 13.5px;">
+                  일반 오븐에 굽기
+                </button>
+              </div>
+
+              <!-- 2. 고화질 전통 화덕 -->
+              <div class="appliance-card" style="background: linear-gradient(180deg, #fff0f6 0%, #ffdeeb 100%);">
+                <div class="appliance-head">
+                  <span>🧱 전통 화덕</span>
+                  <span class="appliance-badge">화덕 피자 전용</span>
+                </div>
+                <svg width="160" height="68" viewBox="0 0 170 90">
+                  <defs>
+                    <radialGradient id="hearth-dome" cx="45%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#e07a5f" />
+                      <stop offset="100%" stop-color="#9e4733" />
+                    </radialGradient>
+                  </defs>
+                  <rect x="68" y="2" width="34" height="16" rx="3" fill="#b55943" stroke="#3e2723" stroke-width="3.5" />
+                  <path d="M14 84 L14 48 Q14 10 85 10 Q156 10 156 48 L156 84 Z" fill="url(#hearth-dome)" stroke="#3e2723" stroke-width="4" />
+                  <path d="M46 84 L46 50 Q46 27 85 27 Q124 27 124 50 L124 84 Z" fill="#241511" stroke="#3e2723" stroke-width="3.5" />
+                  <path class="fire-flame" d="M64 81 Q68 52 79 67 Q85 45 93 67 Q101 52 106 81 Z" fill="#ff922b" />
+                  <path class="fire-flame" d="M73 81 Q79 62 85 71 Q91 60 97 81 Z" fill="#ffe066" />
+                  <rect x="62" y="79" width="46" height="6" rx="3" fill="#6d4c41" stroke="#3e2723" stroke-width="2" />
+                </svg>
+                <button id="btn-bake-brick" class="btn btn-orange" style="width: 100%; padding: 8px 10px; font-size: 13.5px;">
+                  전통 화덕에 굽기
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 하단 전달 버튼 -->
+          <div class="kitchen-bottombar">
+            <div class="kitchen-tip">💡 원하는 토핑을 도우 위에 올린 뒤 알맞은 오븐이나 화덕에서 구워주세요!</div>
+            <button id="btn-deliver" class="btn btn-green" style="margin-left: auto; padding: 11px 22px;" disabled>
+              🍽️ 손님에게 피자 전달하기
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- 하루 영업 마감 정산 모달 -->
+    <div id="day-modal" class="modal-backdrop hidden">
+      <div class="card-box modal-card">
+        <div style="font-size: 50px;">🌙</div>
+        <h2 id="day-modal-title">Day 1 영업 마감!</h2>
+        <p id="day-modal-desc">오늘 하루 영업을 마쳤습니다.</p>
+        <button id="btn-start-next-day" class="btn btn-green" style="width: 100%; padding: 13px; font-size: 16px;">
+          다음 날 영업 시작
+        </button>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         [4] 3일차(Day 3) 특별 이벤트: HD 10초 PNN 뉴스 방송 오버레이
+         ======================================================= -->
+    <div id="pnn-overlay" class="pnn-overlay hidden">
+      <div class="crt-tv">
+        <div class="crt-wall-stripes"></div>
+        <div class="crt-scanlines"></div>
+        <div class="crt-glass-glare"></div>
+
+        <!-- 상단 PNN 로고 & 10초 카운트다운 -->
+        <div class="pnn-header">
+          <div>
+            <div class="pnn-logo">PNN</div>
+            <div class="pnn-sublogo">Pizza News Network</div>
+          </div>
+          <div class="pnn-timer-pill">
+            <span class="rec-dot"></span>
+            <span>뉴스 종료까지 <span id="pnn-countdown">10</span>초</span>
+          </div>
+        </div>
+
+        <!-- 스튜디오 출연진 및 벽면 액자 -->
+        <div class="pnn-studio">
+          <!-- 왼쪽: 서류를 든 갈색 자켓의 여성 앵커 -->
+          <div class="pnn-cast">
+            <svg width="245" height="280" viewBox="0 0 220 260" style="width:100%; height:100%;">
+              <path d="M68 75 Q58 140 62 215 L158 215 Q162 140 152 75 Z" fill="#3b3238" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M44 260 L54 178 Q62 156 90 152 L130 152 Q158 156 166 178 L176 260 Z" fill="#5e4643" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M92 154 L110 198 L128 154 Z" fill="#5a768c" stroke="#3e2723" stroke-width="3" />
+              <rect x="97" y="114" width="26" height="44" fill="#c99882" stroke="#3e2723" stroke-width="3.5" />
+              <ellipse cx="78" cy="88" rx="9" ry="12" fill="#c99882" stroke="#3e2723" stroke-width="3.5" />
+              <ellipse cx="142" cy="88" rx="9" ry="12" fill="#c99882" stroke="#3e2723" stroke-width="3.5" />
+              <rect x="82" y="42" width="56" height="78" rx="28" fill="#c99882" stroke="#3e2723" stroke-width="4" />
+              <path d="M78 96 Q76 42 110 38 Q144 42 142 96 Q138 66 122 58 Q104 68 82 78 Z" fill="#3b3238" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="98" cy="76" r="2.8" fill="#2b1b17" />
+              <circle cx="122" cy="76" r="2.8" fill="#2b1b17" />
+              <path d="M108 82 L108 89 Q111 92 114 89" fill="none" stroke="#3e2723" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M105 99 Q110 104 115 99" fill="none" stroke="#3e2723" stroke-width="2.8" stroke-linecap="round" />
+              <rect x="78" y="172" width="64" height="72" rx="3" fill="#f6efe2" stroke="#3e2723" stroke-width="3.5" />
+              <circle cx="77" cy="212" r="9" fill="#c99882" stroke="#3e2723" stroke-width="3" />
+              <circle cx="143" cy="212" r="9" fill="#c99882" stroke="#3e2723" stroke-width="3" />
+            </svg>
+          </div>
+
+          <!-- 벽면 주황색 스프레이 건 액자 -->
+          <div class="pnn-frame">
+            <div class="pnn-frame-inner">
+              <svg width="240" height="154" viewBox="0 0 200 130" style="width:100%; height:100%;">
+                <polygon points="10,125 45,105 85,125" fill="#95b87b" stroke="#3e2723" stroke-width="2.5" />
+                <polygon points="75,125 115,102 155,125" fill="#a7c98d" stroke="#3e2723" stroke-width="2.5" />
+                <g transform="translate(38, 18) rotate(-8)">
+                  <rect x="20" y="18" width="76" height="26" rx="8" fill="#d96b43" stroke="#3e2723" stroke-width="3.5" />
+                  <rect x="96" y="23" width="16" height="14" rx="3" fill="#e0e7ec" stroke="#3e2723" stroke-width="3" />
+                  <path d="M26 42 L18 72 L36 74 L44 42 Z" fill="#d96b43" stroke="#3e2723" stroke-width="3.5" />
+                  <rect x="64" y="44" width="28" height="42" rx="6" fill="#e8f1f5" stroke="#3e2723" stroke-width="3.5" />
+                  <rect x="67" y="64" width="22" height="19" rx="3" fill="#cbd5e1" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 파란 반팔 셔츠를 입은 남성 출연자 -->
+          <div class="pnn-cast">
+            <svg width="245" height="280" viewBox="0 0 220 260" style="width:100%; height:100%;">
+              <path d="M36 260 L48 168 Q58 148 88 144 L132 144 Q162 148 172 168 L184 260 Z" fill="#5d84a6" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M38 228 L66 234 L63 246 L36 240 Z" fill="#f4ede2" stroke="#3e2723" stroke-width="3" />
+              <path d="M182 228 L154 234 L157 246 L184 240 Z" fill="#f4ede2" stroke="#3e2723" stroke-width="3" />
+              <path d="M90 144 L110 176 L130 144 Z" fill="#f4ede2" stroke="#3e2723" stroke-width="3" />
+              <path d="M84 144 L106 178 L92 186 L74 156 Z" fill="#6e95b8" stroke="#3e2723" stroke-width="3.5" />
+              <path d="M136 144 L114 178 L128 186 L146 156 Z" fill="#6e95b8" stroke="#3e2723" stroke-width="3.5" />
+              <line x1="110" y1="176" x2="110" y2="260" stroke="#3e2723" stroke-width="3" />
+              <rect x="94" y="106" width="32" height="44" fill="#d5a68c" stroke="#3e2723" stroke-width="3.5" />
+              <ellipse cx="74" cy="80" rx="10" ry="13" fill="#d5a68c" stroke="#3e2723" stroke-width="3.5" />
+              <ellipse cx="146" cy="80" rx="10" ry="13" fill="#d5a68c" stroke="#3e2723" stroke-width="3.5" />
+              <rect x="78" y="36" width="64" height="78" rx="30" fill="#d5a68c" stroke="#3e2723" stroke-width="4" />
+              <path d="M78 86 Q78 114 110 114 Q142 114 142 86 L136 86 Q136 105 110 105 Q84 105 84 86 Z" fill="#8c7365" opacity="0.65" />
+              <path d="M76 66 Q72 28 104 20 Q132 14 144 36 Q150 52 144 68 Q138 48 114 48 Q86 48 76 66 Z" fill="#3b2823" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M88 58 L102 62" stroke="#3e2723" stroke-width="4" stroke-linecap="round" />
+              <path d="M132 58 L118 62" stroke="#3e2723" stroke-width="4" stroke-linecap="round" />
+              <circle cx="96" cy="70" r="3" fill="#2b1b17" />
+              <circle cx="124" cy="70" r="3" fill="#2b1b17" />
+              <path d="M110 72 L106 84 L114 84" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M104 94 Q110 100 116 94" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- 하단 자막 -->
+        <div class="pnn-desk-caption">
+          <p class="pnn-caption-text">
+            마이패드에 얼마나 많은 먼지와 때가 끼는지 생각이나 해보셨나요? 청결검사를 통과하려면 일반적인 세제로는 부족합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         [5] 12일차(Day 12) HD 그랜드 엔딩 화면 오버레이
+         ======================================================= -->
+    <div id="ending-overlay" class="ending-overlay hidden">
+      <div class="ending-illustration-wrap">
+        <svg width="1024" height="600" viewBox="0 0 800 470" preserveAspectRatio="xMidYMid slice" style="width:100%; height:100%;">
+          <defs>
+            <linearGradient id="ending-facade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7e5e8" />
+              <stop offset="100%" stop-color="#ebd1d6" />
+            </linearGradient>
+            <radialGradient id="ending-sun" cx="50%" cy="22%" r="60%">
+              <stop offset="0%" stop-color="#fffde7" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#fffde7" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- 1. 파스텔 가게 외관 배경 -->
+          <rect x="0" y="0" width="800" height="470" fill="url(#ending-facade)" />
+          <rect x="0" y="0" width="800" height="470" fill="url(#ending-sun)" />
+
+          <!-- 왼쪽 노란 벽면과 창문 -->
+          <rect x="0" y="0" width="165" height="360" fill="#f7e8b4" stroke="#3e2723" stroke-width="3.5" />
+          <rect x="18" y="32" width="104" height="72" fill="#fffdf7" stroke="#3e2723" stroke-width="3.5" />
+          <line x1="64" y1="32" x2="64" y2="104" stroke="#3e2723" stroke-width="3" />
+          <line x1="18" y1="68" x2="64" y2="68" stroke="#3e2723" stroke-width="3" />
+
+          <!-- 중앙 피자 가게 아치형 간판 및 파스텔 벽돌 창문 -->
+          <rect x="165" y="10" width="520" height="350" fill="url(#ending-facade)" stroke="#3e2723" stroke-width="3.5" />
+          <rect x="205" y="135" width="140" height="125" rx="6" fill="#d7c2c5" stroke="#3e2723" stroke-width="3.5" />
+          <line x1="275" y1="135" x2="275" y2="260" stroke="#3e2723" stroke-width="3" />
+          <rect x="495" y="135" width="140" height="125" rx="6" fill="#d7c2c5" stroke="#3e2723" stroke-width="3.5" />
+          <line x1="565" y1="135" x2="565" y2="260" stroke="#3e2723" stroke-width="3" />
+          <!-- 중앙 아치 장식 -->
+          <path d="M355 155 Q425 75 495 155 Z" fill="#fff8f5" stroke="#3e2723" stroke-width="4" />
+          <path d="M405 135 Q425 98 445 135 Z" fill="#e6c4c8" stroke="#3e2723" stroke-width="2.5" />
+          <path d="M392 138 Q408 112 422 138 Z" fill="#e6c4c8" stroke="#3e2723" stroke-width="2.5" />
+          <path d="M428 138 Q442 112 458 138 Z" fill="#e6c4c8" stroke="#3e2723" stroke-width="2.5" />
+
+          <!-- 오른쪽 기둥 건물 -->
+          <rect x="685" y="25" width="115" height="335" fill="#e3cfd6" stroke="#3e2723" stroke-width="3.5" />
+
+          <!-- 화단, 잎사귀, 붉은 꽃과 흰색 울타리 -->
+          <rect x="0" y="340" width="800" height="130" fill="#c5c989" stroke="#3e2723" stroke-width="3.5" />
+          <rect x="0" y="365" width="800" height="45" fill="#dfd5c5" stroke="#3e2723" stroke-width="3" />
+          <g fill="#fffdf9" stroke="#3e2723" stroke-width="3">
+            <rect x="470" y="245" width="18" height="115" rx="4" />
+            <rect x="502" y="245" width="18" height="115" rx="4" />
+            <rect x="534" y="245" width="18" height="115" rx="4" />
+            <rect x="566" y="245" width="18" height="115" rx="4" />
+            <rect x="598" y="245" width="18" height="115" rx="4" />
+            <rect x="462" y="272" width="165" height="14" />
+            <rect x="462" y="322" width="165" height="14" />
+          </g>
+          <g stroke="#3e2723" stroke-width="3" stroke-linejoin="round">
+            <path d="M35 350 Q10 280 55 265 Q65 310 55 350 Z" fill="#689f38" />
+            <path d="M85 350 Q75 260 125 255 Q125 305 105 350 Z" fill="#7cb342" />
+            <path d="M140 350 Q155 255 205 265 Q185 315 160 350 Z" fill="#689f38" />
+            <path d="M235 350 Q245 250 295 255 Q280 310 255 350 Z" fill="#7cb342" />
+            <path d="M325 350 Q350 265 395 275 Q375 320 345 350 Z" fill="#689f38" />
+            <circle cx="155" cy="295" r="12" fill="#e57373" />
+            <circle cx="155" cy="295" r="4" fill="#ffe082" />
+            <circle cx="245" cy="285" r="13" fill="#ef5350" />
+            <circle cx="245" cy="285" r="4" fill="#ffe082" />
+            <circle cx="345" cy="302" r="11" fill="#e57373" />
+            <circle cx="345" cy="302" r="3.5" fill="#ffe082" />
+          </g>
+
+          <!-- 2. 상단 보라색 리본 배너 -->
+          <g transform="translate(115, 14)">
+            <polygon points="0,8 48,8 48,54 0,54 22,31" fill="#7e578c" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <polygon points="570,8 522,8 522,54 570,54 548,31" fill="#7e578c" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="34" y="4" width="502" height="52" rx="6" fill="#956da3" stroke="#3e2723" stroke-width="3.5" />
+            <text x="285" y="38" text-anchor="middle" font-size="25" font-weight="900" fill="#fffdf7" stroke="#3e2723" stroke-width="1.2">
+              A New Event Is Starting! (Day 12 엔딩)
+            </text>
+          </g>
+
+          <!-- [캐릭터 3 - 뒤쪽 오른쪽] 검은 홀터넥 상의와 카키색 바지의 여성 -->
+          <g id="ending-char-3">
+            <path d="M510 355 L502 425 L524 425 L532 355 Z" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M548 355 L556 425 L578 425 L570 355 Z" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M492 435 Q505 422 528 412 L532 438 L492 438 Z" fill="#3a2c32" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M550 412 Q572 422 588 438 L548 438 Z" fill="#3a2c32" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M492 268 L586 268 L592 372 L544 372 L539 310 L534 372 L486 372 Z" fill="#9c937a" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M475 215 Q482 178 518 175 L560 175 Q596 178 602 215 L586 270 L492 270 Z" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M506 175 L572 175 L584 270 L494 270 Z" fill="#3e3338" stroke="#3e2723" stroke-width="3.5" />
+            <rect x="524" y="138" width="28" height="40" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M518 174 Q538 184 558 174" fill="none" stroke="#3b2219" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 6" />
+            <ellipse cx="506" cy="116" rx="8" ry="11" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" />
+            <ellipse cx="570" cy="116" rx="8" ry="11" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" />
+            <rect x="510" y="76" width="56" height="72" rx="28" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M508 106 Q506 66 538 64 Q570 66 568 102 Q554 84 532 86 Q516 88 508 106 Z" fill="#36282e" stroke="#3e2723" stroke-width="3.5" />
+            <circle cx="526" cy="108" r="2.8" fill="#231715" />
+            <circle cx="548" cy="108" r="2.8" fill="#231715" />
+            <ellipse cx="536" cy="130" rx="5" ry="6" fill="#5d362d" stroke="#3e2723" stroke-width="2.5" />
+            <path d="M482 195 L446 162 L462 150 L498 184 Z" fill="#8c6252" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <g transform="translate(442, 134)">
+              <polygon points="0,6 76,6 38,42" fill="#f7d379" stroke="#3e2723" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M0 6 Q38 -2 76 6" fill="none" stroke="#d49b63" stroke-width="6" stroke-linecap="round" />
+              <circle cx="28" cy="15" r="5" fill="#7cb342" stroke="#3e2723" stroke-width="2" />
+              <circle cx="48" cy="16" r="5" fill="#7cb342" stroke="#3e2723" stroke-width="2" />
+              <circle cx="38" cy="26" r="4.5" fill="#7cb342" stroke="#3e2723" stroke-width="2" />
+            </g>
+          </g>
+
+          <!-- [캐릭터 1 - 왼쪽 첫 번째] 연보라색 히잡과 치마, 흰색 셔츠의 여성 -->
+          <g id="ending-char-1">
+            <ellipse cx="92" cy="442" rx="22" ry="10" transform="rotate(-14 92 442)" fill="#7d6e96" stroke="#3e2723" stroke-width="3.5" />
+            <ellipse cx="156" cy="440" rx="22" ry="10" transform="rotate(8 156 440)" fill="#7d6e96" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M62 292 L182 292 L192 426 Q122 438 52 426 Z" fill="#9c8eb5" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M46 210 Q52 182 86 178 L158 178 Q192 182 198 210 L190 296 L54 296 Z" fill="#fffdf7" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <line x1="122" y1="185" x2="122" y2="296" stroke="#3e2723" stroke-width="3" />
+            <circle cx="122" cy="212" r="2.5" fill="#3e2723" />
+            <circle cx="122" cy="238" r="2.5" fill="#3e2723" />
+            <circle cx="122" cy="264" r="2.5" fill="#3e2723" />
+            <path d="M44 155 Q44 82 118 82 Q188 82 188 158 Q188 215 142 222 Q92 222 62 198 Q44 185 44 155 Z" fill="#a89bc2" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M98 106 Q148 98 168 136 Q176 168 152 192 Q118 198 102 172 Q90 142 98 106 Z" fill="#c99680" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M138 118 L148 116" stroke="#3e2723" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M158 117 L166 116" stroke="#3e2723" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="144" cy="126" r="2.8" fill="#2b1b17" />
+            <circle cx="162" cy="126" r="2.8" fill="#2b1b17" />
+            <path d="M164 132 Q173 138 164 144" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+            <path d="M188 215 L228 182 L242 194 L196 244 Z" fill="#fffdf7" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <g transform="translate(166, 152) rotate(-8)">
+              <polygon points="0,24 74,4 74,34" fill="#f7d379" stroke="#3e2723" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M74 4 Q82 19 74 34" fill="none" stroke="#d49b63" stroke-width="6" stroke-linecap="round" />
+              <circle cx="38" cy="19" r="4.5" fill="#8bc34a" stroke="#3e2723" stroke-width="2" />
+              <circle cx="56" cy="16" r="5" fill="#8bc34a" stroke="#3e2723" stroke-width="2" />
+            </g>
+          </g>
+
+          <!-- [캐릭터 4 - 오른쪽 네 번째] 리본 밀짚모자와 흰 원피스의 긴 검은 머리 여성 -->
+          <g id="ending-char-4">
+            <path d="M635 442 Q648 424 668 416 L672 442 Z" fill="#fffdf7" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M685 416 Q705 424 720 442 L682 442 Z" fill="#fffdf7" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="646" y="382" width="22" height="44" fill="#c79380" stroke="#3e2723" stroke-width="3.5" />
+            <rect x="684" y="382" width="22" height="44" fill="#c79380" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M612 135 Q600 225 628 265 L752 265 Q785 215 762 125 Z" fill="#3b2f35" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M622 222 L732 222 L746 385 Q677 398 608 385 Z" fill="#f7ece8" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="636" y="196" width="12" height="28" fill="#f7ece8" stroke="#3e2723" stroke-width="3" />
+            <rect x="706" y="196" width="12" height="28" fill="#f7ece8" stroke="#3e2723" stroke-width="3" />
+            <path d="M618 286 Q632 298 646 286 Q660 298 674 286 Q688 298 702 286 Q716 298 730 286" fill="none" stroke="#3e2723" stroke-width="3" />
+            <path d="M726 225 Q754 275 748 334 L730 334 Q732 282 714 235 Z" fill="#c79380" stroke="#3e2723" stroke-width="3.5" />
+            <ellipse cx="684" cy="112" rx="84" ry="26" transform="rotate(8 684 112)" fill="#f3dfb9" stroke="#3e2723" stroke-width="3.5" />
+            <rect x="634" y="108" width="66" height="78" rx="32" fill="#c79380" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M632 142 Q634 106 672 106 Q708 108 712 152 Q694 134 674 136 Q652 138 632 142 Z" fill="#3b2f35" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M634 106 Q642 74 686 78 Q726 82 728 114 Q680 102 634 106 Z" fill="#f3dfb9" stroke="#3e2723" stroke-width="3.5" />
+            <polygon points="656,104 640,94 640,112" fill="#b86b58" stroke="#3e2723" stroke-width="2.5" />
+            <polygon points="666,104 682,94 682,112" fill="#b86b58" stroke="#3e2723" stroke-width="2.5" />
+            <circle cx="661" cy="104" r="4.5" fill="#b86b58" stroke="#3e2723" stroke-width="2.5" />
+            <circle cx="648" cy="144" r="2.6" fill="#2b1b17" />
+            <circle cx="666" cy="144" r="2.6" fill="#2b1b17" />
+            <ellipse cx="640" cy="153" rx="5.5" ry="4" fill="#b57663" stroke="#3e2723" stroke-width="2.5" />
+            <path d="M622 232 L578 192 L592 180 L632 218 Z" fill="#c79380" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <g transform="translate(558, 166) rotate(8)">
+              <polygon points="0,4 74,22 0,34" fill="#f7d379" stroke="#3e2723" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M0 4 Q-8 19 0 34" fill="none" stroke="#d49b63" stroke-width="6" stroke-linecap="round" />
+              <circle cx="24" cy="18" r="5" fill="#fffdf9" stroke="#3e2723" stroke-width="2" />
+              <circle cx="44" cy="21" r="4.5" fill="#fffdf9" stroke="#3e2723" stroke-width="2" />
+            </g>
+          </g>
+
+          <!-- [캐릭터 2 - 중앙 주인공] 안경 쓴 연갈색 긴 머리, 분홍 카디건, 연두 후드, 하늘색 바지 -->
+          <g id="ending-char-2">
+            <path d="M302 440 Q314 422 338 422 L344 442 L302 442 Z" fill="#fffdf7" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M356 422 Q380 422 392 440 L352 442 Z" fill="#fffdf7" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M298 282 L392 282 L382 422 L352 422 L345 335 L338 422 L308 422 Z" fill="#b4cce3" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M262 155 Q245 245 268 308 L422 308 Q445 245 428 155 Z" fill="#d9a177" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M286 196 L404 196 L396 286 L294 286 Z" fill="#cde08b" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M272 204 Q282 188 308 190 L316 288 L272 288 Z" fill="#f7b7c2" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M418 204 Q408 188 382 190 L374 288 L418 288 Z" fill="#f7b7c2" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="294" y="106" width="96" height="84" rx="40" fill="#f2cbb2" stroke="#3e2723" stroke-width="3.5" />
+            <path d="M290 144 Q286 96 342 94 Q396 92 404 134 Q382 126 364 132 Q346 124 326 132 Q308 124 290 144 Z" fill="#d9a177" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="302" y="136" width="34" height="28" rx="9" fill="rgba(255,255,255,0.25)" stroke="#2b1b17" stroke-width="4" />
+            <rect x="348" y="136" width="34" height="28" rx="9" fill="rgba(255,255,255,0.25)" stroke="#2b1b17" stroke-width="4" />
+            <line x1="336" y1="148" x2="348" y2="148" stroke="#2b1b17" stroke-width="4" />
+            <path d="M312 150 Q319 143 326 150" fill="none" stroke="#2b1b17" stroke-width="3" stroke-linecap="round" />
+            <path d="M358 150 Q365 143 372 150" fill="none" stroke="#2b1b17" stroke-width="3" stroke-linecap="round" />
+            <circle cx="342" cy="155" r="4.5" fill="#e09a82" stroke="#3e2723" stroke-width="2.5" />
+            <path d="M336 168 Q342 174 348 168" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+
+            <!-- 오른손으로 들고 있는 페퍼로니 피자 조각 -->
+            <path d="M276 226 L262 192 L278 186 L292 222 Z" fill="#f7b7c2" stroke="#3e2723" stroke-width="3.5" />
+            <g transform="translate(262, 166) rotate(-5)">
+              <polygon points="0,4 78,20 0,34" fill="#f7d379" stroke="#3e2723" stroke-width="3.2" stroke-linejoin="round" />
+              <path d="M0 4 Q-8 19 0 34" fill="none" stroke="#d49b63" stroke-width="6" stroke-linecap="round" />
+              <circle cx="22" cy="14" r="5.5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <circle cx="42" cy="20" r="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <circle cx="18" cy="26" r="4.5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+            </g>
+
+            <!-- 중앙에서 받치고 있는 커다란 페퍼로니 피자 판 -->
+            <g transform="translate(422, 242)">
+              <ellipse cx="0" cy="6" rx="126" ry="44" fill="#9e7458" stroke="#3e2723" stroke-width="4" />
+              <ellipse cx="0" cy="0" rx="116" ry="38" fill="#f2cc8f" stroke="#3e2723" stroke-width="3.5" />
+              <ellipse cx="0" cy="0" rx="102" ry="31" fill="#ffd966" stroke="#d99b52" stroke-width="2.5" />
+              <polygon points="0,0 78,-18 96,-4" fill="#8d5b3c" stroke="#3e2723" stroke-width="2.5" />
+              <ellipse cx="-62" cy="-6" rx="11" ry="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <ellipse cx="-24" cy="-16" rx="11" ry="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <ellipse cx="22" cy="-16" rx="11" ry="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <ellipse cx="-16" cy="2" rx="11" ry="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <ellipse cx="-56" cy="14" rx="11" ry="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <ellipse cx="0" cy="18" rx="11" ry="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <ellipse cx="52" cy="14" rx="11" ry="5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+              <ellipse cx="64" cy="2" rx="10" ry="4.5" fill="#d94e4e" stroke="#3e2723" stroke-width="2" />
+            </g>
+            <ellipse cx="486" cy="276" rx="14" ry="9" fill="#f2cbb2" stroke="#3e2723" stroke-width="3.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 하단 로고 및 엔딩 요약 바 -->
+      <div class="ending-footer">
+        <div class="ending-brand-group">
+          <div class="ending-pizza-badge">
+            <span>GOOD</span>
+            <span>PIZZA,</span>
+            <span>GREAT</span>
+            <span>PIZZA</span>
+          </div>
+          <div class="ending-text-box">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h3>🎉 12일차(Day 12) 그랜드 엔딩 달성!</h3>
+              <span id="ending-hard-badge" class="karen-tag hidden" style="font-size: 13px; padding: 3px 11px;">🔥 어려운 모드 정복!</span>
+            </div>
+            <p>12일 동안 마을 손님들에게 최고의 피자를 선물해 주셔서 감사합니다!</p>
+          </div>
+        </div>
+
+        <div class="ending-stats-pill">
+          <span>💰 최종 수익: $<span id="ending-total-money">0.00</span></span>
+          <span>🍕 판매 피자: <span id="ending-total-pizzas">0</span>판</span>
+        </div>
+
+        <button id="btn-restart-game" class="btn btn-green">🔄 처음부터 다시 플레이</button>
+      </div>
+    </div>
+
+    <!-- 게임 화면 우측 하단 서명 워터마크 -->
+    <div class="creator-watermark">MATTHEW171030</div>
+
+  </div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+       * 1. 게임 핵심 상태 (gameState)
+       * ===================================================================== */
+      const gameState = {
+        day: 1,
+        money: 25.00,
+        hearts: 5,
+        servedToday: 0,
+        totalPizzasSold: 0,
+        customersPerDay: 3,
+        hardMode: false,
+        hardModeCleared: false,
+        soundEnabled: true,
+        selectedTopping: null,
+        placedToppings: [],
+        bakedAppliance: null,
+        isBaking: false,
+        currentCustomer: null,
+        currentOrder: null,
+        isKarenCustomer: false,
+        patience: 100,
+        patienceTimer: null,
+        lastCustomerId: null,
+        lastOrderIndex: -1,
+        day3NewsPlayed: false,
+        bakeTimer: null,
+        newsTimer: null
+      };
+
+      /* =====================================================================
+       * 2. Web Audio API 효과음 엔진
+       * ===================================================================== */
+      let audioCtx = null;
+
+      function playTone(type) {
+        if (!gameState.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+          }
+          if (!audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(540, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.start(now);
+            osc.stop(now + 0.07);
+          } else if (type === 'bell') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === 'plop') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(600, now + 0.08);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else if (type === 'cash') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(980, now);
+            osc.frequency.setValueAtTime(1320, now + 0.08);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          } else if (type === 'fail') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(140, now + 0.28);
+            gain.gain.setValueAtTime(0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          }
+        } catch (err) {
+          // 오디오 제한 환경에서도 정상 진행
+        }
+      }
+
+      /* =====================================================================
+       * 3. 손님 NPC 4종 HD 일러스트 (명시적 크기 지정으로 100% 렌더링 보장)
+       * ===================================================================== */
+      const CUSTOMERS = [
+        {
+          id: 'postman',
+          name: '우체부 손님',
+          svg: `
+            <svg width="265" height="335" viewBox="0 0 220 280" style="display:block; width:100%; height:100%; overflow:visible;" class="anim-bob">
+              <path d="M55 115 L22 135 L48 142 L35 162 L65 152 L75 165 L90 140 Z" fill="#c99372" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M165 115 L198 135 L172 142 L185 162 L155 152 L145 165 L130 140 Z" fill="#c99372" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M35 280 L42 200 Q45 175 80 170 L140 170 Q175 175 178 200 L185 280 Z" fill="#9bb3cd" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <rect x="90" y="115" width="40" height="65" fill="#dfb297" stroke="#3e2723" stroke-width="4" />
+              <path d="M92 126 Q110 138 128 126 L128 138 Q110 148 92 138 Z" fill="#c9967a" />
+              <path d="M84 166 L110 192 L92 205 L74 176 Z" fill="#ffffff" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M136 166 L110 192 L128 205 L146 176 Z" fill="#ffffff" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+              <line x1="110" y1="192" x2="110" y2="218" stroke="#3e2723" stroke-width="3.5" />
+              <path d="M58 175 L138 280 L158 280 L76 171 Z" fill="#3b4d5e" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+              <rect x="132" y="212" width="28" height="30" rx="3" fill="#fffdf9" stroke="#3e2723" stroke-width="3" />
+              <path d="M137 222 L155 222 L150 232 L137 232 Z" fill="#9bb3cd" />
+              <ellipse cx="66" cy="85" rx="13" ry="16" fill="#dfb297" stroke="#3e2723" stroke-width="4" />
+              <ellipse cx="154" cy="85" rx="13" ry="16" fill="#dfb297" stroke="#3e2723" stroke-width="4" />
+              <rect x="74" y="32" width="72" height="98" rx="36" fill="#dfb297" stroke="#3e2723" stroke-width="4" />
+              <ellipse cx="89" cy="82" rx="7" ry="4" fill="#e58c73" opacity="0.45" />
+              <ellipse cx="131" cy="82" rx="7" ry="4" fill="#e58c73" opacity="0.45" />
+              <ellipse cx="94" cy="54" rx="7" ry="3.5" fill="#b57b5a" stroke="#3e2723" stroke-width="2.5" />
+              <ellipse cx="126" cy="54" rx="7" ry="3.5" fill="#b57b5a" stroke="#3e2723" stroke-width="2.5" />
+              <circle cx="95" cy="66" r="3.5" fill="#2b1b17" />
+              <circle cx="125" cy="66" r="3.5" fill="#2b1b17" />
+              <ellipse cx="110" cy="82" rx="7" ry="12" fill="#ce8e74" stroke="#3e2723" stroke-width="3.5" />
+              <path d="M103 103 Q110 111 117 103" fill="none" stroke="#3e2723" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M74 44 Q74 14 110 14 Q146 14 146 44 Z" fill="#8ea8c3" stroke="#3e2723" stroke-width="4" />
+              <path d="M72 42 Q110 52 148 42 Q135 32 110 32 Q85 32 72 42 Z" fill="#a5bed6" stroke="#3e2723" stroke-width="3.5" />
+            </svg>
+          `
+        },
+        {
+          id: 'scarf_lady',
+          name: '단골 여성 손님',
+          svg: `
+            <svg width="265" height="335" viewBox="0 0 220 280" style="display:block; width:100%; height:100%; overflow:visible;" class="anim-bob">
+              <circle cx="62" cy="145" r="24" fill="#9e584b" stroke="#3e2723" stroke-width="4" />
+              <circle cx="55" cy="172" r="22" fill="#9e584b" stroke="#3e2723" stroke-width="4" />
+              <circle cx="72" cy="188" r="20" fill="#9e584b" stroke="#3e2723" stroke-width="4" />
+              <path d="M48 280 L55 195 Q60 172 88 168 L132 168 Q160 172 165 195 L172 280 Z" fill="#d8c39e" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <line x1="110" y1="195" x2="110" y2="280" stroke="#3e2723" stroke-width="3" />
+              <rect x="94" y="118" width="32" height="58" fill="#e3b69b" stroke="#3e2723" stroke-width="4" />
+              <path d="M96 126 Q110 135 124 126 L124 136 Q110 144 96 136 Z" fill="#cc9b7e" />
+              <path d="M84 166 Q110 182 136 166 L142 182 Q110 205 78 182 Z" fill="#fffdf9" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M88 182 L106 218 L114 218 L132 182 L120 178 L110 202 L100 178 Z" fill="#fffdf9" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M104 214 L100 245 L110 240 L120 245 L116 214 Z" fill="#fffdf9" stroke="#3e2723" stroke-width="3.5" stroke-linejoin="round" />
+              <ellipse cx="72" cy="94" rx="10" ry="13" fill="#e3b69b" stroke="#3e2723" stroke-width="3.5" />
+              <ellipse cx="148" cy="94" rx="10" ry="13" fill="#e3b69b" stroke="#3e2723" stroke-width="3.5" />
+              <polygon points="72,107 65,117 72,127 79,117" fill="#f6e27f" stroke="#3e2723" stroke-width="3" />
+              <polygon points="148,107 141,117 148,127 155,117" fill="#f6e27f" stroke="#3e2723" stroke-width="3" />
+              <rect x="78" y="42" width="64" height="86" rx="32" fill="#e3b69b" stroke="#3e2723" stroke-width="4" />
+              <ellipse cx="92" cy="90" rx="6.5" ry="3.5" fill="#e58c73" opacity="0.45" />
+              <ellipse cx="128" cy="90" rx="6.5" ry="3.5" fill="#e58c73" opacity="0.45" />
+              <path d="M74 78 Q68 42 96 28 Q125 18 146 42 Q156 62 146 84 Q142 62 128 54 Q108 68 82 64 Z" fill="#9e584b" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <ellipse cx="124" cy="68" rx="6" ry="3" fill="#8b5a2b" stroke="#3e2723" stroke-width="2" />
+              <circle cx="96" cy="78" r="3" fill="#2b1b17" />
+              <circle cx="124" cy="78" r="3" fill="#2b1b17" />
+              <ellipse cx="110" cy="88" rx="4.5" ry="3.5" fill="#d49b7e" stroke="#3e2723" stroke-width="2.5" />
+              <path d="M105 103 Q110 109 115 103" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          `
+        },
+        {
+          id: 'bun_lady',
+          name: '올림머리 손님',
+          svg: `
+            <svg width="265" height="335" viewBox="0 0 220 280" style="display:block; width:100%; height:100%; overflow:visible;" class="anim-bob">
+              <circle cx="144" cy="44" r="24" fill="#3b2832" stroke="#3e2723" stroke-width="4" />
+              <path d="M26 280 Q32 192 65 178 L155 178 Q188 192 194 280 Z" fill="#dfb297" stroke="#3e2723" stroke-width="4" />
+              <path d="M42 280 L54 185 L72 182 L76 218 Q110 228 144 218 L148 182 L166 185 L178 280 Z" fill="#f9e784" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <ellipse cx="64" cy="112" rx="14" ry="17" fill="#dfb297" stroke="#3e2723" stroke-width="4" />
+              <ellipse cx="156" cy="112" rx="14" ry="17" fill="#dfb297" stroke="#3e2723" stroke-width="4" />
+              <path d="M72 95 Q72 52 110 52 Q148 52 148 95 L158 215 Q110 226 62 215 Z" fill="#dfb297" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <ellipse cx="90" cy="105" rx="7" ry="4" fill="#e58c73" opacity="0.45" />
+              <ellipse cx="130" cy="105" rx="7" ry="4" fill="#e58c73" opacity="0.45" />
+              <path d="M72 90 Q74 52 112 52 Q148 52 148 88 Q132 82 122 68 Q102 86 72 90 Z" fill="#3b2832" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <line x1="92" y1="82" x2="99" y2="82" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+              <line x1="121" y1="82" x2="128" y2="82" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+              <circle cx="96" cy="92" r="3" fill="#2b1b17" />
+              <circle cx="124" cy="92" r="3" fill="#2b1b17" />
+              <path d="M105 94 L105 103 Q110 109 115 103 L115 94" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+              <path d="M103 118 Q110 125 117 118" fill="none" stroke="#3e2723" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          `
+        },
+        {
+          id: 'baseball_player',
+          name: '야구선수 손님',
+          svg: `
+            <svg width="265" height="335" viewBox="0 0 220 280" style="display:block; width:100%; height:100%; overflow:visible;" class="anim-bob">
+              <path d="M18 280 L28 175 Q42 145 80 140 L140 140 Q178 145 192 175 L202 280 Z" fill="#f8f4f0" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M75 142 L110 175 L145 142" fill="none" stroke="#3e2723" stroke-width="3.5" />
+              <line x1="110" y1="175" x2="110" y2="215" stroke="#3e2723" stroke-width="3" />
+              <ellipse cx="64" cy="76" rx="12" ry="15" fill="#b58973" stroke="#3e2723" stroke-width="4" />
+              <ellipse cx="156" cy="76" rx="12" ry="15" fill="#b58973" stroke="#3e2723" stroke-width="4" />
+              <rect x="72" y="34" width="76" height="96" rx="36" fill="#b58973" stroke="#3e2723" stroke-width="4" />
+              <path d="M72 48 Q72 14 110 14 Q148 14 148 48 Z" fill="#5b6b94" stroke="#3e2723" stroke-width="4" />
+              <path d="M68 48 Q110 34 152 48 Q154 56 146 56 Q110 43 74 56 Q66 56 68 48 Z" fill="#4b5b82" stroke="#3e2723" stroke-width="3.5" />
+              <text x="110" y="32" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">LA</text>
+              <rect x="82" y="58" width="18" height="6" rx="3" fill="#3e2723" />
+              <rect x="120" y="58" width="18" height="6" rx="3" fill="#3e2723" />
+              <circle cx="92" cy="73" r="3.5" fill="#2b1b17" />
+              <circle cx="128" cy="73" r="3.5" fill="#2b1b17" />
+              <ellipse cx="110" cy="84" rx="10" ry="13" fill="#9a5b4e" stroke="#3e2723" stroke-width="3.5" />
+              <line x1="94" y1="95" x2="94" y2="112" stroke="#3e2723" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="126" y1="95" x2="126" y2="112" stroke="#3e2723" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M104 105 Q110 110 116 105" fill="none" stroke="#3e2723" stroke-width="3" stroke-linecap="round" />
+              <path d="M42 215 Q110 192 178 215 L182 252 Q110 232 38 252 Z" fill="#a37762" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+              <path d="M32 238 Q55 205 115 225 L178 255 L168 275 L45 262 Q26 256 32 238 Z" fill="#b58973" stroke="#3e2723" stroke-width="4" stroke-linejoin="round" />
+            </svg>
+          `
+        }
+      ];
+
+      /* =====================================================================
+       * 4. 피자 메뉴 및 레시피 데이터 (일반 주문 + 진상 전용 까다로운 주문 11종)
+       * ===================================================================== */
+      const RECIPES = [
+        {
+          name: '페퍼로니 피자',
+          dialogue: '안녕하세요! 클래식한 <b>페퍼로니 피자</b> 한 판 주세요. <b>일반 오븐</b>에 노릇하게 구워주세요!',
+          receipt: '페퍼로니 피자 [토핑: 페퍼로니 / 가구: 일반 오븐]',
+          required: ['pepperoni'],
+          forbidden: ['honey', 'cucumber', 'lettuce'],
+          appliance: 'oven',
+          price: 12.00
+        },
+        {
+          name: '고르곤졸라 피자',
+          dialogue: '달콤한 <b>고르곤졸라 피자</b>가 먹고 싶어요! 치즈 위에 <b>꿀</b>을 올려서 <b>일반 오븐</b>에 구워주세요.',
+          receipt: '고르곤졸라 피자 [토핑: 꿀 / 가구: 일반 오븐]',
+          required: ['honey'],
+          forbidden: ['pepperoni', 'cucumber', 'lettuce'],
+          appliance: 'oven',
+          price: 12.50
+        },
+        {
+          name: '화덕 페퍼로니 피자',
+          dialogue: '불향 가득한 <b>화덕 피자</b> 주세요! <b>페퍼로니</b>를 올리고 반드시 <b>전통 화덕</b>에 구워주세요!',
+          receipt: '화덕 피자 [토핑: 페퍼로니 / 가구: 전통 화덕]',
+          required: ['pepperoni'],
+          forbidden: ['honey', 'cucumber', 'lettuce'],
+          appliance: 'brick',
+          price: 14.00
+        },
+        {
+          name: '화덕 가든 피자',
+          dialogue: '싱싱한 채소가 올라간 <b>화덕 피자</b> 부탁해요! <b>오이</b>랑 <b>상추</b>를 올리고 <b>전통 화덕</b>에 구워주세요.',
+          receipt: '화덕 피자 [토핑: 오이 + 상추 / 가구: 전통 화덕]',
+          required: ['cucumber', 'lettuce'],
+          forbidden: ['pepperoni', 'honey'],
+          appliance: 'brick',
+          price: 14.50
+        },
+        {
+          name: '화덕 오이 피자',
+          dialogue: '아삭한 <b>오이</b>가 올라간 <b>화덕 피자</b> 한 판 주세요! 꼭 <b>전통 화덕</b>에서 구워주셔야 해요.',
+          receipt: '화덕 피자 [토핑: 오이 / 가구: 전통 화덕]',
+          required: ['cucumber'],
+          forbidden: ['pepperoni', 'honey', 'lettuce'],
+          appliance: 'brick',
+          price: 13.50
+        },
+        {
+          name: '화덕 상추 피자',
+          dialogue: '아삭아삭한 <b>상추</b>를 올린 <b>화덕 피자</b>가 땡기네요! <b>전통 화덕</b>에 맛있게 구워주세요.',
+          receipt: '화덕 피자 [토핑: 상추 / 가구: 전통 화덕]',
+          required: ['lettuce'],
+          forbidden: ['pepperoni', 'honey', 'cucumber'],
+          appliance: 'brick',
+          price: 13.50
+        }
+      ];
+
+      const KAREN_RECIPES = [
+        {
+          name: '수수께끼 페퍼로니 피자',
+          dialogue: '고기는 뺐는데 붉은 원반은 가득 올려줘. 아, 화덕 말고 <b>오븐</b>에 구워! 대충 올리면 가만 안 둬!',
+          receipt: '진상 수수께끼 [붉은 원반(페퍼로니) 4개↑ / 일반 오븐]',
+          required: ['pepperoni'],
+          forbidden: ['honey', 'cucumber', 'lettuce'],
+          appliance: 'oven',
+          price: 13.00
+        },
+        {
+          name: '곰돌이 푸 꿀 피자',
+          dialogue: '곰돌이 푸가 제일 좋아하는 달콤한 노란 액체만 뿌려서 <b>오븐</b>에! 다른 거 하나라도 묻으면 바로 환불이야!',
+          receipt: '진상 수수께끼 [노란 액체(꿀) 4개↑ / 일반 오븐]',
+          required: ['honey'],
+          forbidden: ['pepperoni', 'cucumber', 'lettuce'],
+          appliance: 'oven',
+          price: 13.50
+        },
+        {
+          name: '초록 밭 화덕 피자',
+          dialogue: '초록색 아삭한 밭을 화덕 불맛으로 태워줘. 오이랑 상추 둘 다 듬뿍! 오븐에 넣으면 1점 테러할 거야!',
+          receipt: '진상 수수께끼 [초록 채소(오이+상추) 각 4개↑ / 전통 화덕]',
+          required: ['cucumber', 'lettuce'],
+          forbidden: ['pepperoni', 'honey'],
+          appliance: 'brick',
+          price: 15.50
+        },
+        {
+          name: '단짠 화덕 페퍼로니 피자',
+          dialogue: '페퍼로니 피자인데 꿀도 뿌리고 <b>화덕</b>에 구워줘. 오븐에 넣으면 별점 1점 테러할 거야!',
+          receipt: '진상 복합 주문 [페퍼로니+꿀 각 4개↑ / 전통 화덕]',
+          required: ['pepperoni', 'honey'],
+          forbidden: ['cucumber', 'lettuce'],
+          appliance: 'brick',
+          price: 15.50
+        },
+        {
+          name: '함정 상추 꿀 화덕 피자',
+          dialogue: '오이 빼고 상추 넣고 꿀은 듬뿍, 페퍼로니는 절대 넣지 마! <b>화덕</b>에 구워! 헷갈리지 마라?',
+          receipt: '진상 함정 주문 [상추+꿀 각 4개↑ (오이·페퍼로니 금지) / 전통 화덕]',
+          required: ['lettuce', 'honey'],
+          forbidden: ['cucumber', 'pepperoni'],
+          appliance: 'brick',
+          price: 15.50
+        },
+        {
+          name: '괴식 오이 고르곤졸라',
+          dialogue: '고르곤졸라 피자에 오이를 얹어서 <b>오븐</b>에 구워. 이상하다고 쳐다보지 마! 꿀이랑 오이 둘 다 4개 이상!',
+          receipt: '진상 괴식 주문 [꿀+오이 각 4개↑ / 일반 오븐]',
+          required: ['honey', 'cucumber'],
+          forbidden: ['pepperoni', 'lettuce'],
+          appliance: 'oven',
+          price: 15.00
+        },
+        {
+          name: '성질 급한 쌈 페퍼로니 피자',
+          dialogue: '나 지금 1분 1초가 급하거든?! <b>화덕 피자</b>에 페퍼로니랑 상추 빨리 내놔! 늦으면 돈 안 낸다!',
+          receipt: '진상 급함 주문 [페퍼로니+상추 각 4개↑ / 전통 화덕]',
+          required: ['pepperoni', 'lettuce'],
+          forbidden: ['honey', 'cucumber'],
+          appliance: 'brick',
+          price: 15.50
+        },
+        {
+          name: '페퍼로니+오이 오븐 클레임',
+          dialogue: '오븐 피자인데 페퍼로니 위에 아삭한 오이만 올려줘! 상추 넣으면 알레르기 난다고 박박 우길 거니까 조심해!',
+          receipt: '진상 깐깐 주문 [페퍼로니+오이 각 4개↑ (상추 금지) / 일반 오븐]',
+          required: ['pepperoni', 'cucumber'],
+          forbidden: ['lettuce', 'honey'],
+          appliance: 'oven',
+          price: 15.00
+        },
+        {
+          name: '채소 싫어 화덕 피자',
+          dialogue: '풀떼기는 입에도 안 대! 오이, 상추 절대 넣지 말고 오직 빨간 햄이랑 노란 시럽만 올려서 <b>화덕</b>에 구워!',
+          receipt: '진상 반어법 [페퍼로니+꿀 각 4개↑ / 전통 화덕]',
+          required: ['pepperoni', 'honey'],
+          forbidden: ['cucumber', 'lettuce'],
+          appliance: 'brick',
+          price: 15.50
+        },
+        {
+          name: '신선함 초과 오븐 피자',
+          dialogue: '화덕 피자 말고 일반 <b>오븐</b>에 구운 채소 피자 내놔! 오이랑 상추만 딱 올리고 꿀은 한 방울도 뿌리지 마!',
+          receipt: '진상 역발상 [오이+상추 각 4개↑ / 일반 오븐]',
+          required: ['cucumber', 'lettuce'],
+          forbidden: ['pepperoni', 'honey'],
+          appliance: 'oven',
+          price: 15.00
+        },
+        {
+          name: '달콤 아삭 화덕 피자',
+          dialogue: '달콤한 꿀이랑 아삭한 오이 조합이 최고인 거 몰라?! 당장 <b>전통 화덕</b>에 구워서 대령해!',
+          receipt: '진상 취향 주문 [꿀+오이 각 4개↑ / 전통 화덕]',
+          required: ['honey', 'cucumber'],
+          forbidden: ['pepperoni', 'lettuce'],
+          appliance: 'brick',
+          price: 15.00
+        }
+      ];
+
+      /* 진상 손님 전용 찌푸린 눈썹 & 화난 핏줄 SVG 오버레이 */
+      const ANGRY_FACE_OVERLAY_SVG = `
+        <svg class="angry-overlay" width="265" height="335" viewBox="0 0 220 280" style="display:block; width:100%; height:100%; overflow:visible;">
+          <path d="M84 56 L104 66" stroke="#b71c1c" stroke-width="5" stroke-linecap="round" />
+          <path d="M136 56 L116 66" stroke="#b71c1c" stroke-width="5" stroke-linecap="round" />
+          <g transform="translate(142, 34)" stroke="#d32f2f" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M0 5 Q5 5 5 0" />
+            <path d="M12 5 Q7 5 7 0" />
+            <path d="M0 9 Q5 9 5 14" />
+            <path d="M12 9 Q7 9 7 14" />
+          </g>
+        </svg>
+      `;
+
+      /* =====================================================================
+       * 5. 도우 위에 배치되는 고화질 토핑 조각 SVG
+       * ===================================================================== */
+      function createToppingPieceHTML(type) {
+        if (type === 'pepperoni') {
+          return `<svg width="34" height="34" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="#d94e4e" stroke="#3e2723" stroke-width="2.5" />
+            <circle cx="13" cy="14" r="2.1" fill="#ffccd5" />
+            <circle cx="23" cy="13" r="1.9" fill="#ffccd5" />
+            <circle cx="17" cy="23" r="2.1" fill="#ffccd5" />
+            <path d="M12 10 Q18 7 24 10" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+          </svg>`;
+        }
+        if (type === 'honey') {
+          return `<svg width="34" height="34" viewBox="0 0 36 36">
+            <path d="M18 6 Q28 18 28 24 A10 10 0 0 1 8 24 Q8 18 18 6 Z" fill="#f59f00" stroke="#3e2723" stroke-width="2.5" />
+            <circle cx="14" cy="22" r="2.2" fill="#fff9db" />
+          </svg>`;
+        }
+        if (type === 'cucumber') {
+          return `<svg width="34" height="34" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="#40c057" stroke="#3e2723" stroke-width="2.5" />
+            <circle cx="18" cy="18" r="9.5" fill="#b2f2bb" />
+            <circle cx="15" cy="15" r="1.4" fill="#2b8a3e" />
+            <circle cx="21" cy="15" r="1.4" fill="#2b8a3e" />
+            <circle cx="18" cy="21" r="1.4" fill="#2b8a3e" />
+          </svg>`;
+        }
+        return `<svg width="36" height="36" viewBox="0 0 36 36">
+          <path d="M8 23 Q5 14 13 10 Q18 5 23 10 Q31 14 28 23 Q23 30 13 30 Q8 28 8 23 Z" fill="#51cf66" stroke="#3e2723" stroke-width="2.5" />
+          <path d="M18 27 L18 13 M18 20 L13 16 M18 19 L23 15" fill="none" stroke="#2b8a3e" stroke-width="2.1" stroke-linecap="round" />
+        </svg>`;
+      }
+
+      /* =====================================================================
+       * 6. 상단 HUD, 인내심 게이지 & 화면 전환
+       * ===================================================================== */
+      function refreshHUD() {
+        document.getElementById('hud-day').textContent = `Day ${gameState.day}`;
+        document.getElementById('hud-money').textContent = gameState.money.toFixed(2);
+        const remaining = Math.max(0, gameState.customersPerDay - gameState.servedToday);
+        document.getElementById('hud-remaining').textContent = `남은 손님 ${remaining}명`;
+
+        const fullHearts = '❤️'.repeat(Math.max(0, gameState.hearts));
+        const emptyHearts = '🤍'.repeat(Math.max(0, 5 - gameState.hearts));
+        document.getElementById('hud-hearts').textContent = fullHearts + emptyHearts;
+
+        const modeBtn = document.getElementById('btn-toggle-hard');
+        if (gameState.hardMode) {
+          modeBtn.textContent = '🔥 어려운 모드 ON';
+          modeBtn.className = 'btn btn-mode-hard';
+        } else {
+          modeBtn.textContent = '😊 일반 모드';
+          modeBtn.className = 'btn btn-mode-normal';
+        }
+      }
+
+      function updatePatienceUI() {
+        const pct = Math.max(0, Math.round(gameState.patience));
+        const pFill = document.getElementById('patience-fill');
+        const pPercent = document.getElementById('patience-percent');
+        const pLabel = document.getElementById('patience-label');
+        const kFill = document.getElementById('kitchen-patience-fill');
+        const kText = document.getElementById('kitchen-patience-text');
+
+        let barColor = 'linear-gradient(90deg, #66bb6a 0%, #43a047 100%)';
+        let moodIcon = gameState.isKarenCustomer ? '💢 진상 인내심' : '😊 손님 인내심';
+        if (pct <= 35) {
+          barColor = 'linear-gradient(90deg, #ef5350 0%, #c62828 100%)';
+          moodIcon = '🤬 폭발 직전!';
+        } else if (pct <= 65) {
+          barColor = 'linear-gradient(90deg, #ffca28 0%, #f57c00 100%)';
+          moodIcon = '😤 재촉 중...';
+        }
+
+        if (pFill) {
+          pFill.style.width = `${pct}%`;
+          pFill.style.background = barColor;
+        }
+        if (pPercent) pPercent.textContent = `${pct}%`;
+        if (pLabel) pLabel.textContent = moodIcon;
+
+        if (kFill) {
+          kFill.style.width = `${pct}%`;
+          kFill.style.background = barColor;
+        }
+        if (kText) kText.textContent = `⏳ 인내심 ${pct}%`;
+      }
+
+      function stopPatienceTimer() {
+        if (gameState.patienceTimer) {
+          clearInterval(gameState.patienceTimer);
+          gameState.patienceTimer = null;
+        }
+      }
+
+      function startPatienceTimer() {
+        stopPatienceTimer();
+        gameState.patience = gameState.isKarenCustomer ? 80 : 100;
+        updatePatienceUI();
+
+        const decayPerTick = gameState.isKarenCustomer ? 1.5 : 0.75;
+        gameState.patienceTimer = setInterval(() => {
+          gameState.patience = Math.max(0, gameState.patience - decayPerTick);
+          updatePatienceUI();
+
+          if (gameState.patience <= 0) {
+            stopPatienceTimer();
+            handlePatienceTimeout();
+          }
+        }, 500);
+      }
+
+      function handlePatienceTimeout() {
+        playTone('fail');
+        clearInterval(gameState.bakeTimer);
+        gameState.isBaking = false;
+        gameState.hearts = Math.max(1, gameState.hearts - 1);
+
+        goToScreen('counter');
+        document.getElementById('btn-accept-order').classList.add('hidden');
+        document.getElementById('btn-next-customer').classList.remove('hidden');
+
+        document.getElementById('customer-dialogue').innerHTML =
+          `"피자 한 판 굽는 데 한세월 걸리네! 안 먹어, 안 먹어! 별점 1점 테러할 거야!"<br><span style="color:#c62828; font-weight:800; font-size:14px;">(인내심 폭발로 손님이 떠나버렸습니다! 수익 $0 / 평판 하락)</span>`;
+
+        gameState.servedToday++;
+        refreshHUD();
+        document.getElementById('btn-next-customer').textContent =
+          gameState.servedToday >= gameState.customersPerDay ? '🌙 오늘 영업 마감하기' : '🔔 다음 손님 맞이하기';
+      }
+
+      function goToScreen(viewName) {
+        const track = document.getElementById('screen-track');
+        track.style.transform = viewName === 'kitchen' ? 'translateX(-50%)' : 'translateX(0%)';
+      }
+
+      /* =====================================================================
+       * 7. 손님 등장 및 주문 수락
+       * ===================================================================== */
+      function spawnNextCustomer() {
+        playTone('bell');
+
+        const availableCustomers = CUSTOMERS.filter(c => c.id !== gameState.lastCustomerId);
+        const chosenCustomer = availableCustomers[Math.floor(Math.random() * availableCustomers.length)];
+        gameState.lastCustomerId = chosenCustomer.id;
+        gameState.currentCustomer = chosenCustomer;
+
+        const isKaren = gameState.hardMode ? (Math.random() < 0.8) : false;
+        gameState.isKarenCustomer = isKaren;
+
+        const recipePool = isKaren ? KAREN_RECIPES : RECIPES;
+        let recipeIdx = Math.floor(Math.random() * recipePool.length);
+        if (recipeIdx === gameState.lastOrderIndex) {
+          recipeIdx = (recipeIdx + 1) % recipePool.length;
+        }
+        gameState.lastOrderIndex = recipeIdx;
+        gameState.currentOrder = recipePool[recipeIdx];
+
+        const slot = document.getElementById('customer-slot');
+        const angryOverlay = isKaren ? ANGRY_FACE_OVERLAY_SVG : '';
+        slot.innerHTML = `<div class="customer-wrapper anim-walk">${chosenCustomer.svg}${angryOverlay}</div>`;
+
+        const bubbleEl = document.getElementById('speech-bubble');
+        const karenBadgeEl = document.getElementById('karen-badge');
+        if (isKaren) {
+          bubbleEl.classList.add('karen-bubble');
+          karenBadgeEl.classList.remove('hidden');
+        } else {
+          bubbleEl.classList.remove('karen-bubble');
+          karenBadgeEl.classList.add('hidden');
+        }
+
+        document.getElementById('customer-name').textContent = chosenCustomer.name;
+        document.getElementById('customer-step').textContent = `${gameState.servedToday + 1} / ${gameState.customersPerDay}번째 손님`;
+        document.getElementById('customer-dialogue').innerHTML = `"${gameState.currentOrder.dialogue}"`;
+
+        document.getElementById('btn-accept-order').classList.remove('hidden');
+        document.getElementById('btn-next-customer').classList.add('hidden');
+        document.getElementById('tip-badge').classList.add('hidden');
+
+        refreshHUD();
+        startPatienceTimer();
+      }
+
+      function handleAcceptOrder() {
+        playTone('click');
+        resetPizzaBoard();
+        document.getElementById('kitchen-receipt').textContent = gameState.currentOrder.receipt;
+        if (gameState.isKarenCustomer) {
+          document.getElementById('dough-guide').textContent = '⚠️ 진상 손님 주문! 요구 토핑당 최소 4개 이상 올리세요!';
+        }
+        goToScreen('kitchen');
+      }
+
+      /* =====================================================================
+       * 8. 주방 피자 제작 (토핑 배치 & 오븐/화덕 굽기)
+       * ===================================================================== */
+      function resetPizzaBoard() {
+        clearInterval(gameState.bakeTimer);
+        gameState.selectedTopping = null;
+        gameState.placedToppings = [];
+        gameState.bakedAppliance = null;
+        gameState.isBaking = false;
+
+        document.querySelectorAll('.topping-bin').forEach(btn => btn.classList.remove('selected'));
+
+        const dough = document.getElementById('pizza-dough');
+        dough.classList.remove('baked');
+        document.getElementById('toppings-layer').innerHTML = '';
+        document.getElementById('baked-stamp').classList.add('hidden');
+        document.getElementById('bake-gauge-box').classList.add('hidden');
+        document.getElementById('dough-guide').textContent = '토핑을 선택한 뒤 도우 위를 클릭하세요!';
+        document.getElementById('topping-summary').textContent = '올린 토핑: 없음 (0개)';
+
+        document.getElementById('btn-bake-oven').disabled = false;
+        document.getElementById('btn-bake-brick').disabled = false;
+        document.getElementById('btn-deliver').disabled = true;
+      }
+
+      function handleSelectTopping(toppingType) {
+        if (gameState.isBaking) return;
+        playTone('click');
+        gameState.selectedTopping = toppingType;
+
+        document.querySelectorAll('.topping-bin').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.topping === toppingType);
+        });
+
+        const labelMap = {
+          pepperoni: '페퍼로니',
+          honey: '꿀',
+          cucumber: '오이',
+          lettuce: '상추'
+        };
+        document.getElementById('dough-guide').textContent = `[${labelMap[toppingType]}] 선택됨! 도우 위를 클릭해 올리세요.`;
+      }
+
+      function handlePlaceToppingOnDough(event) {
+        if (gameState.isBaking) return;
+        if (gameState.bakedAppliance) {
+          document.getElementById('dough-guide').textContent = '이미 구워진 피자입니다! 손님에게 전달하거나 다시 만드세요.';
+          return;
+        }
+        if (!gameState.selectedTopping) {
+          document.getElementById('dough-guide').textContent = '먼저 왼쪽 토핑 통에서 재료를 선택하세요!';
+          return;
+        }
+
+        const dough = document.getElementById('pizza-dough');
+        const rect = dough.getBoundingClientRect();
+        const clientX = event.touches ? event.touches[0].clientX : event.clientX;
+        const clientY = event.touches ? event.touches[0].clientY : event.clientY;
+
+        let xPct = ((clientX - rect.left) / rect.width) * 100;
+        let yPct = ((clientY - rect.top) / rect.height) * 100;
+
+        const dx = xPct - 50;
+        const dy = yPct - 50;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > 36) {
+          const angle = Math.atan2(dy, dx);
+          xPct = 50 + Math.cos(angle) * 35;
+          yPct = 50 + Math.sin(angle) * 35;
+        }
+
+        playTone('plop');
+        gameState.placedToppings.push(gameState.selectedTopping);
+
+        const el = document.createElement('div');
+        el.className = 'topping-item';
+        el.style.left = `${xPct}%`;
+        el.style.top = `${yPct}%`;
+        el.innerHTML = createToppingPieceHTML(gameState.selectedTopping);
+        document.getElementById('toppings-layer').appendChild(el);
+
+        updateToppingSummary();
+      }
+
+      function updateToppingSummary() {
+        const counts = { pepperoni: 0, honey: 0, cucumber: 0, lettuce: 0 };
+        gameState.placedToppings.forEach(t => counts[t]++);
+        const names = { pepperoni: '페퍼로니', honey: '꿀', cucumber: '오이', lettuce: '상추' };
+        const list = Object.entries(counts)
+          .filter(([, count]) => count > 0)
+          .map(([key, count]) => `${names[key]} ${count}개`);
+
+        const total = gameState.placedToppings.length;
+        document.getElementById('topping-summary').textContent =
+          total === 0 ? '올린 토핑: 없음 (0개)' : `올린 토핑: ${list.join(', ')} (총 ${total}개)`;
+      }
+
+      function startBakingPizza(applianceType) {
+        if (gameState.isBaking || gameState.bakedAppliance) return;
+        playTone('click');
+
+        gameState.isBaking = true;
+        document.getElementById('btn-bake-oven').disabled = true;
+        document.getElementById('btn-bake-brick').disabled = true;
+
+        const gaugeBox = document.getElementById('bake-gauge-box');
+        const statusText = document.getElementById('bake-status-text');
+        const percentText = document.getElementById('bake-percent-text');
+        const fillBar = document.getElementById('bake-gauge-fill');
+
+        gaugeBox.classList.remove('hidden');
+        statusText.textContent = applianceType === 'brick' ? '🧱 전통 화덕에서 굽는 중...' : '♨️ 일반 오븐에서 굽는 중...';
+        fillBar.style.width = '0%';
+        percentText.textContent = '0%';
+
+        const totalDuration = 2600;
+        const stepMs = 50;
+        let elapsed = 0;
+
+        clearInterval(gameState.bakeTimer);
+        gameState.bakeTimer = setInterval(() => {
+          elapsed += stepMs;
+          const pct = Math.min(100, Math.round((elapsed / totalDuration) * 100));
+          fillBar.style.width = `${pct}%`;
+          percentText.textContent = `${pct}%`;
+
+          if (elapsed >= totalDuration) {
+            clearInterval(gameState.bakeTimer);
+            gameState.isBaking = false;
+            gameState.bakedAppliance = applianceType;
+
+            document.getElementById('pizza-dough').classList.add('baked');
+            document.getElementById('baked-stamp').classList.remove('hidden');
+            document.getElementById('dough-guide').textContent = '피자가 완성되었습니다! 손님에게 전달하세요.';
+            document.getElementById('btn-deliver').disabled = false;
+            playTone('plop');
+          }
+        }, stepMs);
+      }
+
+      /* =====================================================================
+       * 9. 완성 피자 전달 및 채점
+       * ===================================================================== */
+      function handleDeliverPizza() {
+        if (!gameState.bakedAppliance) return;
+        stopPatienceTimer();
+
+        const order = gameState.currentOrder;
+        const counts = { pepperoni: 0, honey: 0, cucumber: 0, lettuce: 0 };
+        gameState.placedToppings.forEach(t => counts[t]++);
+
+        const minCountRequired = gameState.isKarenCustomer ? 4 : 1;
+        const hasRequiredToppings = order.required.every(req => counts[req] >= minCountRequired);
+        const generousToppings = order.required.every(req => counts[req] >= 3);
+        const hasForbiddenToppings = order.forbidden.some(forb => counts[forb] > 0);
+        const correctAppliance = gameState.bakedAppliance === order.appliance;
+
+        const isOrderCorrect = hasRequiredToppings && !hasForbiddenToppings && correctAppliance;
+
+        goToScreen('counter');
+        document.getElementById('btn-accept-order').classList.add('hidden');
+        document.getElementById('btn-next-customer').classList.remove('hidden');
+
+        if (isOrderCorrect) {
+          playTone('cash');
+          if (gameState.hardMode) gameState.hardModeCleared = true;
+
+          const baseTip = generousToppings ? 4.00 : 2.50;
+          const karenBonus = gameState.isKarenCustomer ? 15.00 : 0;
+          const totalTip = baseTip + karenBonus;
+
+          gameState.money += order.price + totalTip;
+          gameState.hearts = Math.min(5, gameState.hearts + 1);
+          gameState.totalPizzasSold++;
+
+          const tipBadge = document.getElementById('tip-badge');
+          tipBadge.textContent = gameState.isKarenCustomer
+            ? `+$${totalTip.toFixed(2)} (참교육 보너스!)`
+            : `+$${totalTip.toFixed(2)}`;
+          tipBadge.classList.remove('hidden');
+
+          if (gameState.isKarenCustomer) {
+            document.getElementById('customer-dialogue').innerHTML =
+              `"흥! 꼬투리 잡으려 했는데 토핑 개수부터 불맛까지 완벽하잖아?! 인정할 수밖에 없군, 자 여기 특별 보너스 팁이다!"<br><span style="color:#2e7d32; font-weight:800; font-size:14px;">(피자 $${order.price.toFixed(2)} + 진상 참교육 보너스 팁 +$15.00 포함 총 $${totalTip.toFixed(2)} 획득!)</span>`;
+          } else {
+            document.getElementById('customer-dialogue').innerHTML =
+              `"와! 제가 주문한 <b>${order.name}</b> 완벽해요! 정말 맛있겠네요. 감사합니다!"<br><span style="color:#2e7d32; font-weight:800; font-size:14px;">(피자 $${order.price.toFixed(2)} + 팁 $${totalTip.toFixed(2)} 획득!)</span>`;
+          }
+        } else {
+          playTone('fail');
+          gameState.hearts = Math.max(1, gameState.hearts - 1);
+
+          let feedback = '주문한 피자와 다르네요.';
+          if (!correctAppliance) {
+            feedback = order.appliance === 'brick'
+              ? '전통 화덕에 구워달라고 부탁했는데 일반 오븐에 구우셨네요!'
+              : '일반 오븐에 구워달라고 했는데 화덕에 구우셨네요!';
+          } else if (hasForbiddenToppings) {
+            feedback = '주문하지 않은 다른 토핑이 올라가 있어요!';
+          } else if (!hasRequiredToppings) {
+            feedback = gameState.isKarenCustomer
+              ? '토핑이 너무 부실하잖아! 종류당 최소 4개 이상은 듬뿍 올려야지!'
+              : '요청한 토핑이 빠졌어요!';
+          }
+
+          if (gameState.isKarenCustomer) {
+            document.getElementById('customer-dialogue').innerHTML =
+              `"거 봐, 내 말 안 듣더니! ${feedback} 당장 환불하고 리뷰 테러할 거야!"<br><span style="color:#c62828; font-weight:800; font-size:14px;">(진상 클레임 발생! $0 지불 / 가게 평판 하락)</span>`;
+          } else {
+            document.getElementById('customer-dialogue').innerHTML =
+              `"음... ${feedback} 다음엔 주문서를 꼭 확인해 주세요."<br><span style="color:#c62828; font-weight:800; font-size:14px;">(환불 처리로 수익 없음 / 만족도 하락)</span>`;
+          }
+        }
+
+        gameState.servedToday++;
+        refreshHUD();
+
+        if (gameState.servedToday >= gameState.customersPerDay) {
+          document.getElementById('btn-next-customer').textContent = '🌙 오늘 영업 마감하기';
+        } else {
+          document.getElementById('btn-next-customer').textContent = '🔔 다음 손님 맞이하기';
+        }
+      }
+
+      /* =====================================================================
+       * 10. 하루 영업 종료 정산 및 3일차(Day 3) 10초 PNN 뉴스 / 12일차(Day 12) 엔딩
+       * ===================================================================== */
+      function handleNextCustomerStep() {
+        playTone('click');
+        if (gameState.servedToday >= gameState.customersPerDay) {
+          const finishedDay = gameState.day;
+          const nextDay = finishedDay + 1;
+          document.getElementById('day-modal-title').textContent = `Day ${finishedDay} 영업 마감!`;
+          if (nextDay === 12) {
+            document.getElementById('day-modal-desc').textContent =
+              `11일차까지의 모든 영업을 훌륭하게 마쳤습니다!\n현재 보유 금액: $${gameState.money.toFixed(2)}\n\n드디어 대망의 Day 12 엔딩을 확인해 볼까요?`;
+            document.getElementById('btn-start-next-day').textContent = '🎉 Day 12 엔딩 보기';
+          } else {
+            document.getElementById('day-modal-desc').textContent =
+              `오늘 손님 ${gameState.customersPerDay}명을 모두 응대했습니다.\n현재 보유 금액: $${gameState.money.toFixed(2)}\n\nDay ${nextDay} 영업을 시작할까요?`;
+            document.getElementById('btn-start-next-day').textContent = '다음 날 영업 시작';
+          }
+          document.getElementById('day-modal').classList.remove('hidden');
+        } else {
+          spawnNextCustomer();
+        }
+      }
+
+      function handleStartNextDay() {
+        playTone('click');
+        document.getElementById('day-modal').classList.add('hidden');
+        goToScreen('counter');
+
+        gameState.day++;
+        gameState.servedToday = 0;
+        refreshHUD();
+
+        if (gameState.day >= 12) {
+          showDay12Ending();
+          return;
+        }
+
+        if (gameState.day === 3 && !gameState.day3NewsPlayed) {
+          gameState.day3NewsPlayed = true;
+          playDay3PnnNews();
+        } else {
+          spawnNextCustomer();
+        }
+      }
+
+      function showDay12Ending() {
+        playTone('cash');
+        stopPatienceTimer();
+        document.getElementById('ending-total-money').textContent = gameState.money.toFixed(2);
+        document.getElementById('ending-total-pizzas').textContent = gameState.totalPizzasSold;
+
+        const hardBadge = document.getElementById('ending-hard-badge');
+        if (gameState.hardMode || gameState.hardModeCleared) {
+          hardBadge.classList.remove('hidden');
+        } else {
+          hardBadge.classList.add('hidden');
+        }
+
+        document.getElementById('ending-overlay').classList.remove('hidden');
+      }
+
+      function restartFullGame() {
+        playTone('click');
+        clearInterval(gameState.bakeTimer);
+        clearInterval(gameState.newsTimer);
+        stopPatienceTimer();
+
+        gameState.day = 1;
+        gameState.money = 25.00;
+        gameState.hearts = 5;
+        gameState.servedToday = 0;
+        gameState.totalPizzasSold = 0;
+        gameState.hardModeCleared = gameState.hardMode;
+        gameState.day3NewsPlayed = false;
+
+        document.getElementById('ending-overlay').classList.add('hidden');
+        document.getElementById('pnn-overlay').classList.add('hidden');
+        document.getElementById('day-modal').classList.add('hidden');
+
+        resetPizzaBoard();
+        goToScreen('counter');
+        refreshHUD();
+        spawnNextCustomer();
+      }
+
+      function toggleHardMode() {
+        playTone('click');
+        gameState.hardMode = !gameState.hardMode;
+        if (gameState.hardMode) {
+          gameState.hardModeCleared = true;
+        }
+        clearInterval(gameState.bakeTimer);
+        stopPatienceTimer();
+        resetPizzaBoard();
+        goToScreen('counter');
+        refreshHUD();
+        spawnNextCustomer();
+      }
+
+      function playDay3PnnNews() {
+        stopPatienceTimer();
+        const overlay = document.getElementById('pnn-overlay');
+        const countdownEl = document.getElementById('pnn-countdown');
+        const captionEl = document.querySelector('.pnn-caption-text');
+
+        let secondsRemaining = 10;
+        countdownEl.textContent = secondsRemaining;
+        if (captionEl) {
+          captionEl.textContent = '마이패드에 얼마나 많은 먼지와 때가 끼는지 생각이나 해보셨나요? 청결검사를 통과하려면 일반적인 세제로는 부족합니다.';
+        }
+        overlay.classList.remove('hidden');
+
+        clearInterval(gameState.newsTimer);
+        gameState.newsTimer = setInterval(() => {
+          secondsRemaining--;
+          countdownEl.textContent = Math.max(0, secondsRemaining);
+
+          if (secondsRemaining === 5 && captionEl) {
+            captionEl.textContent = '벌써 영업 3일차입니다! 오늘도 신선한 재료와 정성 가득한 화덕 피자로 마을 손님들을 사로잡아 보세요!';
+          }
+
+          if (secondsRemaining <= 0) {
+            clearInterval(gameState.newsTimer);
+            overlay.classList.add('hidden');
+            spawnNextCustomer();
+          }
+        }, 1000);
+      }
+
+      /* =====================================================================
+       * 11. 이벤트 연결, 태블릿 화면 비율 맞춤 및 초기 게임 시작
+       * ===================================================================== */
+      function fitTabletViewport() {
+        const shell = document.querySelector('.game-shell');
+        if (!shell) return;
+        if (window.innerWidth <= 640) {
+          shell.style.transform = 'none';
+          return;
+        }
+        const pad = 24;
+        const availW = Math.max(320, window.innerWidth - pad);
+        const availH = Math.max(320, window.innerHeight - pad);
+        const scale = Math.min(1, availW / 1024, availH / 768);
+        shell.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+
+      window.addEventListener('resize', fitTabletViewport);
+
+      function initGame() {
+        fitTabletViewport();
+        document.getElementById('btn-toggle-hard').addEventListener('click', toggleHardMode);
+
+        document.getElementById('btn-sound').addEventListener('click', () => {
+          gameState.soundEnabled = !gameState.soundEnabled;
+          document.getElementById('btn-sound').textContent = gameState.soundEnabled ? '🔊' : '🔇';
+          if (gameState.soundEnabled) playTone('click');
+        });
+
+        document.getElementById('btn-accept-order').addEventListener('click', handleAcceptOrder);
+        document.getElementById('btn-next-customer').addEventListener('click', handleNextCustomerStep);
+
+        document.getElementById('btn-reset-pizza').addEventListener('click', () => {
+          playTone('click');
+          resetPizzaBoard();
+        });
+
+        document.querySelectorAll('.topping-bin').forEach(btn => {
+          btn.addEventListener('click', () => handleSelectTopping(btn.dataset.topping));
+        });
+
+        document.getElementById('pizza-dough').addEventListener('click', handlePlaceToppingOnDough);
+        document.getElementById('btn-bake-oven').addEventListener('click', () => startBakingPizza('oven'));
+        document.getElementById('btn-bake-brick').addEventListener('click', () => startBakingPizza('brick'));
+        document.getElementById('btn-deliver').addEventListener('click', handleDeliverPizza);
+        document.getElementById('btn-start-next-day').addEventListener('click', handleStartNextDay);
+        document.getElementById('btn-restart-game').addEventListener('click', restartFullGame);
+
+        refreshHUD();
+        spawnNextCustomer();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGame);
+      } else {
+        initGame();
+      }
+    })();
+  </script>
+</body>
+</html>
